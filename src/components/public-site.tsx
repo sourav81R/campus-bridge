@@ -11,6 +11,12 @@ import { BrandLogo } from "./brand-logo";
 import { programmeEnquiry } from "@/lib/programme-enquiry";
 import { Affordability, Faq, StatsBand, StudyAreas } from "./home-sections";
 import { ShortlistBar, ShortlistLink, ShortlistToggle } from "./shortlist";
+import {
+  AboutCoverage,
+  AboutHero,
+  AboutProcess,
+  AboutServices,
+} from "./about-sections";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -223,6 +229,10 @@ export function PublicSite({
     if (url.href !== window.location.href)
       window.history.replaceState(window.history.state, "", url);
   }, [directory, category, query, c.colleges]);
+  const areaChips = ["Engineering", "Pharmacy", "Hospitality"].filter((area) =>
+    c.colleges.some((x) => x.category === area),
+  );
+  const previews = c.colleges.filter((x) => x.images[0]).slice(0, 4);
   const needle = query.trim().toLowerCase();
   const colleges = c.colleges.filter(
     (x) =>
@@ -302,6 +312,31 @@ export function PublicSite({
               <em>{c.hero.accent}</em>
             </h1>
             <p className="hero-description">{c.hero.description}</p>
+            {c.hero.searchPlaceholder && (
+              <form className="hero-search" action="/colleges" role="search">
+                <Search size={20} aria-hidden="true" />
+                <input
+                  type="search"
+                  name="q"
+                  maxLength={100}
+                  aria-label={c.hero.searchPlaceholder}
+                  placeholder={c.hero.searchPlaceholder}
+                />
+                <button type="submit" className="button">
+                  {c.hero.searchLabel}
+                </button>
+              </form>
+            )}
+            {areaChips.length > 0 && (
+              <p className="hero-chips">
+                {c.hero.popularLabel && <span>{c.hero.popularLabel}</span>}
+                {areaChips.map((area) => (
+                  <Link key={area} href={`/colleges?category=${area}`}>
+                    {area}
+                  </Link>
+                ))}
+              </p>
+            )}
             <div className="hero-actions">
               {c.hero.primaryLabel && c.hero.primaryHref && (
                 <Link className="button" href={c.hero.primaryHref}>
@@ -342,6 +377,24 @@ export function PublicSite({
                   <strong>{c.labels.imageBadgeAccent}</strong>
                 </div>
               </div>
+              {previews.length > 0 && (
+                <Link href="/colleges" className="hero-campuses">
+                  <span className="hero-campus-faces">
+                    {previews.map((college) => (
+                      <img
+                        key={college.id}
+                        src={college.images[0]}
+                        alt=""
+                        loading="lazy"
+                      />
+                    ))}
+                  </span>
+                  <span>
+                    <strong>{c.colleges.length}</strong>{" "}
+                    {c.hero.campusesLabel}
+                  </span>
+                </Link>
+              )}
               <div className="floating-note">
                 <span className="floating-icon">
                   <GraduationCap size={28} />
@@ -441,29 +494,12 @@ export function PublicSite({
       ),
       cta,
     };
-  if (page === "home") {
-    // Default order follows the page definition, not object key order.
-    const home = builtIns;
-    builtIns = Object.fromEntries(
-      pageSections.home.map(([key]) => [key, home[key]]),
-    );
-  }
   if (page === "about")
     builtIns = {
-      intro: (
-        <section
-          className={`container section about-intro${c.about.image ? "" : " cms-single-column"}`}
-        >
-          <Reveal>
-            <p className="eyebrow">{c.about.eyebrow}</p>
-            <h1>{c.about.title}</h1>
-            <p className="lead">{c.about.description}</p>
-          </Reveal>
-          {c.about.image && (
-            <Photo src={c.about.image} alt={c.editor.copy.aboutImageAlt} />
-          )}
-        </section>
-      ),
+      intro: <AboutHero c={c} />,
+      services: <AboutServices c={c} />,
+      process: <AboutProcess c={c} />,
+      coverage: <AboutCoverage c={c} />,
       mission: (
         <section className="journey">
           <div className="container mission">
@@ -473,7 +509,14 @@ export function PublicSite({
         </section>
       ),
       values: (
-        <section className="container section values">
+        <section className="container section about-values">
+          {(c.about.valuesEyebrow || c.about.valuesTitle) && (
+            <Reveal className="about-heading">
+              <p className="eyebrow">{c.about.valuesEyebrow}</p>
+              <h2>{c.about.valuesTitle}</h2>
+            </Reveal>
+          )}
+          <div className="values">
           {c.about.values.map((v, i) => (
             <Reveal key={i}>
               <span className="step-icon">
@@ -483,10 +526,18 @@ export function PublicSite({
               <p>{v.body}</p>
             </Reveal>
           ))}
+          </div>
         </section>
       ),
       cta,
     };
+  // Default section order follows the page definition, not object key order.
+  if ((page === "home" || page === "about") && !children) {
+    const unordered = builtIns;
+    builtIns = Object.fromEntries(
+      pageSections[page].map(([key]) => [key, unordered[key]]),
+    );
+  }
   if (directory)
     builtIns = {
       directory: (
@@ -830,9 +881,12 @@ function EnquiryForm({ c }: { c: SiteContent }) {
       ) : (
         <form onSubmit={submit}>
           <h2>{c.contact.formTitle}</h2>
+          <p className="required-note">
+            <span className="required-mark" aria-hidden="true">*</span> {c.labels.requiredNote}
+          </p>
           <div className="form-row">
             <label>
-              {c.ui.nameLabel}
+              {c.ui.nameLabel} <span className="required-mark" aria-hidden="true">*</span>
               <input
                 name="name"
                 required
@@ -843,7 +897,7 @@ function EnquiryForm({ c }: { c: SiteContent }) {
               />
             </label>
             <label>
-              {c.ui.phoneLabel}
+              {c.ui.phoneLabel} <span className="required-mark" aria-hidden="true">*</span>
               <input
                 name="phone"
                 required
@@ -856,7 +910,7 @@ function EnquiryForm({ c }: { c: SiteContent }) {
             </label>
           </div>
           <label>
-            {c.ui.emailLabel}
+            {c.ui.emailLabel} <span className="required-mark" aria-hidden="true">*</span>
             <input
               name="email"
               required
@@ -867,13 +921,16 @@ function EnquiryForm({ c }: { c: SiteContent }) {
             />
           </label>
           <label>
-            {c.ui.collegeLabel}
+            {c.ui.collegeLabel} <span className="required-mark" aria-hidden="true">*</span>
             <select
               name="college"
+              required
               value={college}
               onChange={(e) => setCollege(e.target.value)}
             >
-              <option value="">{c.labels.exploringOption}</option>
+              <option value="" disabled>
+                {c.labels.collegePlaceholder}
+              </option>
               {c.colleges.map((x) => (
                 <option key={x.id} value={x.id}>
                   {x.name}
@@ -900,8 +957,6 @@ function EnquiryForm({ c }: { c: SiteContent }) {
               name="message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              required
-              minLength={10}
               maxLength={2000}
               rows={4}
               placeholder={c.labels.messagePlaceholder}

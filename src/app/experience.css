@@ -989,3 +989,237 @@
     height: 104px;
   }
 }
+
+/* ---------- Admin sign-in (no studio header) ----------------------------- */
+.admin-login-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgb(212 176 106 / 0.2), transparent 62%),
+    radial-gradient(800px 480px at -10% 110%, rgb(22 48 90 / 0.12), transparent 60%),
+    var(--ivory);
+}
+.admin-login-page .admin-login {
+  width: 100%;
+  max-width: 460px;
+  margin: 0;
+  padding: 36px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+.admin-login-status {
+  margin: 0;
+  color: var(--muted);
+}
+.admin-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.admin-login-brand .brand-logo {
+  width: 54px;
+  height: 54px;
+}
+.admin-login-brand strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.admin-login-brand span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-700);
+}
+.password-field {
+  position: relative;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+.password-field input {
+  width: 100%;
+  margin: 0;
+  padding-right: 52px;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.password-toggle:hover {
+  color: var(--navy-800);
+  background: rgb(14 27 47 / 0.06);
+}
+.admin-login-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.admin-login-back:hover {
+  color: var(--gold-700);
+}
+@media (max-width: 760px) {
+  .admin-login-page .admin-login {
+    padding: 26px 20px;
+  }
+}
+.admin-login-page .admin-login h1 + p {
+  margin: 10px 0 26px;
+}
+
+/* Compact sign-in card: fits a phone screen without scrolling. */
+.admin-login-page .admin-login {
+  max-width: 420px;
+  padding: 26px 30px 22px;
+}
+.admin-login-page .admin-login-brand {
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+}
+.admin-login-page .admin-login-brand .brand-logo {
+  width: 42px;
+  height: 42px;
+}
+.admin-login-page .admin-login-brand strong {
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+.admin-login-page .admin-login-brand span {
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+}
+.admin-login-page .admin-login .eyebrow {
+  margin: 0 0 6px;
+}
+.admin-login-page .admin-login h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 4.4vw, 2rem);
+  line-height: 1.12;
+}
+.admin-login-page .admin-login h1 + p {
+  margin: 6px 0 16px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.admin-login-page .form-error {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.admin-login-page form label {
+  margin-top: 0;
+  font-size: 0.88rem;
+}
+.admin-login-page form input {
+  min-height: 46px;
+  padding-block: 10px;
+}
+.admin-login-page form > label + input,
+.admin-login-page form > label > input {
+  margin-bottom: 12px;
+}
+.admin-login-page .password-field {
+  margin: 6px 0 16px;
+}
+.admin-login-page .submit-button {
+  width: 100%;
+  margin-top: 0;
+  min-height: 48px;
+}
+.admin-login-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 16px;
+}
+.admin-login-footer .admin-login-back {
+  margin-top: 0;
+}
+.admin-login-forgot {
+  padding: 0;
+  border-top: 0;
+  border-inline: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .admin-login-page {
+    padding: 16px 14px;
+  }
+  .admin-login-page .admin-login {
+    padding: 20px 18px 18px;
+  }
+}
+.admin-login-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.admin-login-spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid rgb(194 154 82 / 0.25);
+  border-top-color: var(--gold-500);
+  animation: admin-spin 0.8s linear infinite;
+}
+@keyframes admin-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-login-spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* ---------- Enquiry form: required fields -------------------------------- */
+.required-mark {
+  margin-left: 2px;
+  font-weight: 800;
+  color: #c2412f;
+}
+.required-note {
+  margin: -6px 0 18px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.enquiry-panel select:invalid {
+  color: #8f9298;
+}
+.enquiry-panel select option {
+  color: var(--ink);
+}

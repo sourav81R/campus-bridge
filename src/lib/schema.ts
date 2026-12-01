@@ -10,7 +10,9 @@ import {
   collegeLayoutSchema,
 } from "./page-builder";
 import {
+  aboutExtrasShape,
   affordabilitySchema,
+  heroExtrasShape,
   defaultAffordability,
   defaultBudgetOptions,
   defaultDiscover,
@@ -170,6 +172,7 @@ export const defaultCollegeDetailLabels = {
   thumbnail: "Show campus photograph",
   galleryNote: "Campus photographs · campus and student life",
   enquiryPrompt: "I would like to know more about",
+  backToAll: "Back to all colleges",
 };
 const collegeDetailLabelsSchema = z.object(
   Object.fromEntries(
@@ -239,6 +242,8 @@ export const contentSchema = z
       emailPlaceholder: text,
       messagePlaceholder: text,
       exploringOption: text,
+      collegePlaceholder: text.default("Select a college"),
+      requiredNote: text.default("Required fields"),
       sending: text,
       skipContent: text,
       previousPhoto: text,
@@ -255,6 +260,7 @@ export const contentSchema = z
       secondaryLabel: copy,
       secondaryHref: optionalLink,
       imageCaption: copy,
+      ...heroExtrasShape,
     }),
     home: z.object({
       collegesEyebrow: copy,
@@ -273,6 +279,7 @@ export const contentSchema = z
       missionTitle: copy,
       mission: copy,
       values: z.array(z.object({ title: copy, body: copy })).max(12),
+      ...aboutExtrasShape,
     }),
     collegesPage: z.object({ eyebrow: copy, title: copy, description: copy }),
     collegeDetailPage: collegeDetailLabelsSchema.default(
@@ -341,8 +348,8 @@ export const enquirySchema = z.object({
   phone: z
     .string()
     .regex(/^\+?[\d\s()-]{10,18}$/, "Enter a valid phone number"),
-  college: z.string().max(200),
-  message: z.string().trim().min(10).max(2000),
+  college: z.string().trim().min(1, "Choose a college").max(200),
+  message: z.string().trim().max(2000).default(""),
   budget: z.string().trim().max(80).optional(),
   consent: z.literal(true),
   website: z.string().max(0),

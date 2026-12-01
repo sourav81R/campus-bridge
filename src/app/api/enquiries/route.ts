@@ -1,6 +1,7 @@
 import { createHash } from "crypto";
 import { ensureIndexes } from "@/lib/db";
 import { enquirySchema } from "@/lib/schema";
+import { getContent } from "@/lib/content";
 import { checkOrigin, errorResponse, HttpError } from "@/lib/auth";
 export const runtime = "nodejs";
 export async function POST(req: Request) {
@@ -18,9 +19,13 @@ export async function POST(req: Request) {
     if (!result.success)
       throw new HttpError(
         400,
-        "Please check your contact details, message, and consent.",
+        "Please check your contact details, college, message, and consent.",
       );
     const { website, turnstileToken, ...data } = result.data;
+    // The interested college is required and must be one we list.
+    const { content } = await getContent();
+    if (!content.colleges.some((college) => college.id === data.college))
+      throw new HttpError(400, "Please choose a college from the list.");
     if (process.env.TURNSTILE_SECRET_KEY) {
       const verification = await fetch(
         "https://challenges.cloudflare.com/turnstile/v0/siteverify",

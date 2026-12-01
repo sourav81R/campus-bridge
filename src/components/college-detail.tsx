@@ -17,6 +17,7 @@ import {
   Building2,
   Clock,
   ChevronDown,
+  ArrowLeft,
 } from "lucide-react";
 import type { College, SiteContent } from "@/lib/schema";
 import { Photo, Dialog } from "./public-site";
@@ -106,6 +107,12 @@ export function CollegeDetail({
                 {c.category}
               </span>
             </div>
+            <Link href="/colleges" className="back-to-colleges">
+              <span className="back-to-colleges-icon" aria-hidden="true">
+                <ArrowLeft size={16} />
+              </span>
+              {t.backToAll}
+            </Link>
           </div>
           <div className="college-title-actions">
             <ShortlistToggle

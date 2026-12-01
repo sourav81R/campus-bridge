@@ -15,7 +15,10 @@ export const pageSections = {
   about: [
     ["intro", "Introduction"],
     ["mission", "Mission"],
+    ["services", "How we help"],
+    ["process", "How it works"],
     ["values", "Values"],
+    ["coverage", "Colleges we cover"],
     ["cta", "Call to action"],
   ],
   colleges: [

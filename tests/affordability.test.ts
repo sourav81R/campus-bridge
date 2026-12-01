@@ -110,7 +110,7 @@ test("enquiries accept an optional, bounded budget", () => {
     name: "Test Student",
     email: "student@example.com",
     phone: "9876543210",
-    college: "",
+    college: "jis-college",
     message: "I would like to plan my admission budget.",
     consent: true,
     website: "",
@@ -121,6 +121,9 @@ test("enquiries accept an optional, bounded budget", () => {
       .success,
   );
   assert.ok(!enquirySchema.safeParse({ ...base, budget: "x".repeat(81) }).success);
+  // The interested college is required.
+  assert.ok(!enquirySchema.safeParse({ ...base, college: "" }).success);
+  assert.ok(!enquirySchema.safeParse({ ...base, college: "   " }).success);
 });
 
 test("home page offers the new sections in a sensible default order", () => {
@@ -130,4 +133,37 @@ test("home page offers the new sections in a sensible default order", () => {
   assert.equal(keys[0], "hero");
   assert.equal(keys.at(-1), "cta");
   assert.ok(keys.indexOf("featured") < keys.indexOf("faq"));
+});
+
+test("the enquiry message is optional but still bounded", () => {
+  const base = {
+    name: "Test Student",
+    email: "student@example.com",
+    phone: "9876543210",
+    college: "jis-college",
+    consent: true,
+    website: "",
+  };
+  const withoutMessage = enquirySchema.safeParse(base);
+  assert.ok(withoutMessage.success);
+  assert.equal(withoutMessage.data?.message, "");
+  assert.ok(enquirySchema.safeParse({ ...base, message: "" }).success);
+  assert.ok(!enquirySchema.safeParse({ ...base, message: "x".repeat(2001) }).success);
+});
+
+test("about page content has editable defaults for its new sections", () => {
+  const about = seedContent.about;
+  assert.ok(about.services.length >= 3);
+  assert.ok(about.process.length >= 3);
+  assert.ok(about.highlights.length > 0);
+  const keys: string[] = pageSections.about.map(([key]) => key);
+  for (const key of ["intro", "services", "process", "values", "coverage", "cta"])
+    assert.ok(keys.includes(key), key);
+  // Content saved before these sections existed still validates.
+  const legacy = structuredClone(seedContent) as unknown as {
+    about: Record<string, unknown>;
+  };
+  for (const key of ["services", "process", "highlights", "coverageTitle"])
+    delete legacy.about[key];
+  assert.ok(contentSchema.safeParse(legacy).success);
 });

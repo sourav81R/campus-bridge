@@ -7,6 +7,7 @@ import "./college-detail.css";
 import "./contact-channels.css";
 import "./theme.css";
 import "./experience.css";
+import "./premium.css";
 
 const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],

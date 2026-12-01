@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AdminStudio } from "@/components/admin-studio";
 import { seedContent } from "@/lib/seed";
+import "./studio.css";
 
 export const metadata: Metadata = {
   title: "Content studio",

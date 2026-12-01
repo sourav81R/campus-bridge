@@ -19,7 +19,42 @@ import {
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { contentSchema, type SiteContent, type College } from "@/lib/schema";
-import { Plus, X } from "lucide-react";
+import {
+  ArrowLeft,
+  CircleAlert,
+  CircleCheck,
+  DatabaseBackup,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  House,
+  Images,
+  Inbox,
+  Info,
+  LayoutDashboard,
+  LayoutTemplate,
+  Mail,
+  Pencil,
+  Phone,
+  Plus,
+  RotateCcw,
+  Save,
+  Search,
+  Settings,
+  ShieldCheck,
+  Star,
+  Trash2,
+  Undo2,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  FieldEditor,
+  SectionCard,
+  readableIssues,
+  type Json,
+} from "@/components/admin-ui";
 
 type Enquiry = {
   _id: string;
@@ -32,108 +67,132 @@ type Enquiry = {
   status: string;
   createdAt: string;
 };
-type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
-// Repeatable lists the editor can extend, keyed by their content field name.
-const addable: Record<string, { noun: string; max: number; template: Json }> = {
-  steps: { noun: "step", max: 12, template: { title: "New item", body: "" } },
-  values: { noun: "value", max: 12, template: { title: "New item", body: "" } },
-  items: { noun: "item", max: 12, template: { title: "New item", body: "" } },
-  questions: {
-    noun: "question",
-    max: 20,
-    template: { question: "New question", answer: "" },
-  },
-  costRows: { noun: "cost", max: 10, template: "New cost" },
-  budgetOptions: { noun: "option", max: 10, template: "New option" },
-};
-function FieldEditor({
-  value,
-  onChange,
-  label,
-}: {
-  value: Json;
-  onChange: (value: Json) => void;
-  label: string;
-}) {
-  if (typeof value === "string")
-    return (
-      <label>
-        {label.replace(/([A-Z])/g, " $1")}
-        {value.length > 100 ? (
-          <textarea
-            rows={3}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-          />
-        ) : (
-          <input value={value} onChange={(e) => onChange(e.target.value)} />
-        )}
-      </label>
-    );
-  if (typeof value === "boolean")
-    return (
-      <label className="checkbox">
-        <input
-          type="checkbox"
-          checked={value}
-          onChange={(e) => onChange(e.target.checked)}
-        />
-        {label}
-      </label>
-    );
-  if (Array.isArray(value))
-    return (
-      <fieldset className="admin-fieldset">
-        <legend>{label}</legend>
-        {value.map((v, i) => (
-          <div key={i} className="cms-editor-item">
-            <FieldEditor
-              key={i}
-              value={v}
-              label={`${label} ${i + 1}`}
-              onChange={(next) =>
-                onChange(value.map((x, j) => (i === j ? next : x)))
-              }
-            />
-            <button
-              className="small-button danger"
-              onClick={() => onChange(value.filter((_, index) => index !== i))}
-            >
-              Remove {label} item {i + 1}
-            </button>
-          </div>
-        ))}
-        {addable[label] && (
-          <button
-            className="small-button"
-            disabled={value.length >= addable[label].max}
-            onClick={() =>
-              onChange([...value, structuredClone(addable[label].template)])
-            }
-          >
-            Add {addable[label].noun}
-          </button>
-        )}
-      </fieldset>
-    );
-  if (value && typeof value === "object")
-    return (
-      <fieldset className="admin-fieldset">
-        <legend>{label}</legend>
-        {Object.entries(value)
-          .filter(([key]) => key !== "image")
-          .map(([k, v]) => (
-            <FieldEditor
-              key={k}
-              value={v}
-              label={k}
-              onChange={(next) => onChange({ ...value, [k]: next })}
-            />
-          ))}
-      </fieldset>
-    );
-  return null;
+/** A specific, actionable message for each Firebase sign-in failure. */
+function signInError(cause: unknown) {
+  const code =
+    cause && typeof cause === "object" && "code" in cause
+      ? String((cause as { code: unknown }).code)
+      : "";
+  switch (code) {
+    case "auth/invalid-credential":
+    case "auth/invalid-login-credentials":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+      return "Incorrect email or password, or this administrator account has not been created yet.";
+    case "auth/invalid-email":
+      return "Enter a valid email address.";
+    case "auth/user-disabled":
+      return "This account has been disabled in Firebase Authentication.";
+    case "auth/too-many-requests":
+      return "Too many attempts. Wait a few minutes, or reset your password.";
+    case "auth/operation-not-allowed":
+      return "Email/Password sign-in is turned off. Enable it in Firebase → Authentication → Sign-in method.";
+    case "auth/network-request-failed":
+      return "Could not reach Firebase. Check your internet connection.";
+    case "auth/unauthorized-domain":
+      return "This domain is not authorised. Add it in Firebase → Authentication → Settings → Authorised domains.";
+    default:
+      return "Unable to sign in. Please try again.";
+  }
 }
+
+/* ---- Studio navigation ---------------------------------------------------- */
+type NavItem = { id: string; icon: LucideIcon; hint: string; path?: string };
+const NAV: { group: string; items: NavItem[] }[] = [
+  {
+    group: "Dashboard",
+    items: [
+      {
+        id: "Overview",
+        icon: LayoutDashboard,
+        hint: "Your summary, quick actions and launch checklist.",
+      },
+    ],
+  },
+  {
+    group: "Website content",
+    items: [
+      {
+        id: "Home",
+        icon: House,
+        hint: "Everything on the home page: hero banner, statistics, study areas, budget planner and FAQ.",
+        path: "/",
+      },
+      {
+        id: "About us",
+        icon: Info,
+        hint: "The About us page: introduction, photo, mission and values.",
+        path: "/about",
+      },
+      {
+        id: "Colleges",
+        icon: GraduationCap,
+        hint: "Add, edit, feature or remove colleges, their programmes and photo albums.",
+        path: "/colleges",
+      },
+      {
+        id: "Gallery",
+        icon: Images,
+        hint: "The gallery heading. Photos come from each college’s album.",
+        path: "/gallery",
+      },
+      {
+        id: "Contact",
+        icon: Mail,
+        hint: "Contact page headings and the enquiry form.",
+        path: "/contact",
+      },
+    ],
+  },
+  {
+    group: "Structure",
+    items: [
+      {
+        id: "Pages & layout",
+        icon: LayoutTemplate,
+        hint: "Reorder or hide page sections, add your own sections, and create new pages.",
+      },
+    ],
+  },
+  {
+    group: "Settings",
+    items: [
+      {
+        id: "Contact & socials",
+        icon: Phone,
+        hint: "Phone, email, address, social media links and the WhatsApp button.",
+        path: "/contact",
+      },
+      {
+        id: "Site settings",
+        icon: Settings,
+        hint: "Brand, logo, menus, footer, search listing and site-wide labels.",
+      },
+      {
+        id: "Security",
+        icon: ShieldCheck,
+        hint: "Change your administrator password.",
+      },
+    ],
+  },
+  {
+    group: "Data",
+    items: [
+      {
+        id: "Enquiries",
+        icon: Inbox,
+        hint: "Student enquiries: update their status or export them to a spreadsheet.",
+      },
+      {
+        id: "Advanced",
+        icon: DatabaseBackup,
+        hint: "Back up or restore all site content as JSON.",
+      },
+    ],
+  },
+];
+const NAV_ITEMS = NAV.flatMap((g) => g.items.map((item) => ({ ...item, group: g.group })));
+
 export function AdminStudio({
   initialContent,
 }: {
@@ -153,8 +212,15 @@ export function AdminStudio({
     [dirty, setDirty] = useState(false),
     [editing, setEditing] = useState<string | null>(null),
     [enquiries, setEnquiries] = useState<Enquiry[]>([]),
-    [json, setJson] = useState("");
+    [json, setJson] = useState(""),
+    [showPassword, setShowPassword] = useState(false),
+    [history, setHistory] = useState<SiteContent[]>([]),
+    [resetKey, setResetKey] = useState(0),
+    [collegeQuery, setCollegeQuery] = useState("");
   const editVersion = useRef(0);
+  const lastEdit = useRef(0);
+  const lastField = useRef<Element | null>(null);
+  const saved = useRef<SiteContent | null>(null);
   async function api(path: string, options: RequestInit = {}) {
     const token = await auth?.currentUser?.getIdToken();
     const res = await fetch(path, {
@@ -178,27 +244,40 @@ export function AdminStudio({
       setReady(true);
       return;
     }
+    let check = 0;
     return onAuthStateChanged(auth, async (current) => {
+      // Ignore a slower, older check if the session changes meanwhile.
+      const run = ++check;
       setUser(current);
-      setReady(true);
       setAuthorized(false);
-      if (current) {
-        try {
-          const claims = await current.getIdTokenResult(true);
-          if (claims.claims.superAdmin !== true) {
-            setError("This account has not been granted the superAdmin role.");
-            return;
-          }
-          const data = await api("/api/admin/content");
-          setContent(data.content);
-          setCatalogue(data.catalogue ?? {});
-          setRevision(data.revision);
-          setMode(data.mode);
-          setAuthorized(true);
-          setError("");
-        } catch (e) {
-          setError((e as Error).message);
+      if (!current) {
+        setReady(true);
+        return;
+      }
+      // Keep the loading screen up until the role and content are verified,
+      // so an administrator never sees the "not authorised" card in between.
+      setReady(false);
+      try {
+        const claims = await current.getIdTokenResult(true);
+        if (run !== check) return;
+        if (claims.claims.superAdmin !== true) {
+          setError("This account has not been granted the superAdmin role.");
+          return;
         }
+        const data = await api("/api/admin/content");
+        if (run !== check) return;
+        setContent(data.content);
+        saved.current = data.content;
+        setHistory([]);
+        setCatalogue(data.catalogue ?? {});
+        setRevision(data.revision);
+        setMode(data.mode);
+        setAuthorized(true);
+        setError("");
+      } catch (e) {
+        if (run === check) setError((e as Error).message);
+      } finally {
+        if (run === check) setReady(true);
       }
     });
   }, []);
@@ -210,11 +289,86 @@ export function AdminStudio({
     return () => window.removeEventListener("beforeunload", handler);
   }, [dirty]);
   function change(next: SiteContent) {
+    // A burst of typing in one field is one undo step; every other action
+    // (add, remove, reorder, toggle, upload) is its own step.
+    const now = Date.now();
+    const field = document.activeElement;
+    const typing =
+      field instanceof HTMLTextAreaElement ||
+      (field instanceof HTMLInputElement &&
+        !["checkbox", "radio", "file"].includes(field.type));
+    if (!typing || field !== lastField.current || now - lastEdit.current > 800)
+      setHistory((h) => [...h.slice(-49), content]);
+    lastEdit.current = typing ? now : 0;
+    lastField.current = typing ? field : null;
     editVersion.current += 1;
     setContent(next);
     setDirty(true);
     setNotice("");
   }
+  function undo() {
+    if (!history.length) return;
+    const previous = history[history.length - 1];
+    setHistory(history.slice(0, -1));
+    lastEdit.current = 0;
+    lastField.current = null;
+    editVersion.current += 1;
+    setContent(previous);
+    setDirty(previous !== saved.current);
+    setResetKey((k) => k + 1);
+    if (editing && !previous.colleges.some((c) => c.id === editing))
+      setEditing(null);
+    setError("");
+    setNotice("Last change undone.");
+  }
+  async function discard() {
+    if (
+      dirty &&
+      !window.confirm(
+        "Discard all unsaved changes and load the published content again?",
+      )
+    )
+      return;
+    try {
+      const data = await api("/api/admin/content");
+      setContent(data.content);
+      saved.current = data.content;
+      setHistory([]);
+      setCatalogue(data.catalogue ?? {});
+      setRevision(data.revision);
+      setDirty(false);
+      setEditing(null);
+      setResetKey((k) => k + 1);
+      setError("");
+      setNotice(dirty ? "Unsaved changes discarded." : "Content reloaded.");
+      if (section === "Advanced")
+        setJson(JSON.stringify(data.content, null, 2));
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+  const shortcuts = useRef({ save: () => {}, undo: () => {}, canSave: false });
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+      const key = event.key.toLowerCase();
+      if (key === "s") {
+        event.preventDefault();
+        if (shortcuts.current.canSave) shortcuts.current.save();
+      }
+      // Leave Ctrl+Z inside text fields to the browser's own text undo.
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target?.closest("input, textarea, select, [contenteditable=true]") !==
+        null;
+      if (key === "z" && !event.shiftKey && !typing) {
+        event.preventDefault();
+        shortcuts.current.undo();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   async function login(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!auth) return;
@@ -227,10 +381,8 @@ export function AdminStudio({
         String(data.get("email")),
         String(data.get("password")),
       );
-    } catch {
-      setError(
-        "Unable to sign in. Check your credentials and that Email/Password sign-in is enabled in Firebase.",
-      );
+    } catch (cause) {
+      setError(signInError(cause));
     } finally {
       setBusy(false);
     }
@@ -261,14 +413,14 @@ export function AdminStudio({
     const validation = contentSchema.safeParse(content);
     if (!validation.success) {
       setError(
-        validation.error.issues
-          .map((i) => `${i.path.join(".")}: ${i.message}`)
-          .join("\n"),
+        "Please fix these before saving:\n" +
+          readableIssues(validation.error.issues, content.colleges).join("\n"),
       );
       return;
     }
     setBusy(true);
     const savedVersion = editVersion.current;
+    const sent = content;
     try {
       const data = await api("/api/admin/content", {
         method: "PUT",
@@ -276,12 +428,13 @@ export function AdminStudio({
         body: JSON.stringify({ content: validation.data, revision }),
       });
       setRevision(data.revision);
+      saved.current = sent;
       const editedWhileSaving = editVersion.current !== savedVersion;
       setDirty(editedWhileSaving);
       setNotice(
         editedWhileSaving
           ? "Earlier changes saved. You still have unsaved edits."
-          : "Changes saved. Your public pages now use this content.",
+          : "Saved. Your changes are now live on the website.",
       );
     } catch (e) {
       setError((e as Error).message);
@@ -294,6 +447,8 @@ export function AdminStudio({
     setError("");
     setNotice("");
     setEditing(null);
+    setCollegeQuery("");
+    window.scrollTo({ top: 0 });
     if (next === "Advanced") setJson(JSON.stringify(content, null, 2));
     if (next === "Enquiries") {
       setBusy(true);
@@ -418,8 +573,51 @@ export function AdminStudio({
   };
   const current = content.colleges.find((x) => x.id === editing);
   const index = content.colleges.findIndex((x) => x.id === editing);
+  const info = NAV_ITEMS.find((item) => item.id === section) ?? NAV_ITEMS[0];
+  const viewPath = current ? `/colleges/${current.id}` : info.path;
+  shortcuts.current = { save, undo, canSave: dirty && !busy };
+  const hasPhone =
+    !!content.contact.phone.trim() ||
+    content.contactChannels.contacts.some((c) => c.kind === "phone");
+  const hasEmail =
+    !!content.contact.email.trim() ||
+    content.contactChannels.contacts.some((c) => c.kind === "email");
+  const missingPhotos = content.colleges.filter((c) => !c.images.length);
+  const checklist: [boolean, string, string][] = [
+    [hasPhone, "Add an admissions phone number", "Contact & socials"],
+    [hasEmail, "Add an admissions email address", "Contact & socials"],
+    [
+      !!content.contactChannels.whatsappNumber,
+      "Set up the WhatsApp chat button",
+      "Contact & socials",
+    ],
+    [
+      content.contactChannels.socials.length > 0,
+      "Link at least one social media profile",
+      "Contact & socials",
+    ],
+    [
+      !missingPhotos.length,
+      missingPhotos.length
+        ? `Add photos for ${missingPhotos.length} college(s) without any`
+        : "Every college has campus photos",
+      "Colleges",
+    ],
+    [
+      content.colleges.some((c) => c.featured),
+      "Feature at least one college on the home page",
+      "Colleges",
+    ],
+  ];
+  const needle = collegeQuery.trim().toLowerCase();
+  const listedColleges = content.colleges.filter((c) =>
+    `${c.name} ${c.shortName} ${c.location} ${c.category}`
+      .toLowerCase()
+      .includes(needle),
+  );
   return (
     <div className="admin-shell">
+      {authorized && (
       <header className="admin-header">
         <div>
           <Link href="/" className="brand">
@@ -452,10 +650,26 @@ export function AdminStudio({
           )}
         </div>
       </header>
+      )}
       {!ready ? (
-        <p className="container section">Checking your session…</p>
+        <div className="admin-login-page">
+          <p className="admin-login-status" role="status">
+            <span className="admin-login-spinner" aria-hidden="true" />
+            {user ? "Opening your content studio…" : "Checking your session…"}
+          </p>
+        </div>
       ) : !authorized ? (
+        <div className="admin-login-page">
         <div className="admin-login">
+          <div className="admin-login-brand">
+            {content.brandLogo && (
+              <BrandLogo src={content.brandLogo} name={content.brand} />
+            )}
+            <div>
+              <strong>{content.brand}</strong>
+              <span>Super admin · Content studio</span>
+            </div>
+          </div>
           <p className="eyebrow">WELCOME BACK</p>
           <h1>Your content, in your hands.</h1>
           <p>Sign in with your authorised Firebase administrator account.</p>
@@ -466,7 +680,7 @@ export function AdminStudio({
           )}
           {notice && <p role="status">{notice}</p>}
           {!user && (
-            <form onSubmit={login}>
+            <form id="admin-login-form" onSubmit={login}>
               <label>
                 Email
                 <input
@@ -476,105 +690,189 @@ export function AdminStudio({
                   autoComplete="username"
                 />
               </label>
-              <label>
-                Password
+              <label htmlFor="admin-password">Password</label>
+              <div className="password-field">
                 <input
+                  id="admin-password"
                   name="password"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   required
                   autoComplete="current-password"
                 />
-              </label>
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword((shown) => !shown)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-controls="admin-password"
+                  aria-pressed={showPassword}
+                  title={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                </button>
+              </div>
               <button disabled={busy} className="button submit-button">
                 {busy ? "Signing in…" : "Sign in"}
-              </button>
-              <button
-                type="button"
-                onClick={reset}
-                className="text-link"
-                style={{ background: "none", marginTop: 15 }}
-              >
-                Forgot password?
               </button>
             </form>
           )}
           {user && (
-            <p className="muted">
-              Ask the site owner to configure Firebase Admin credentials and
-              grant your UID the superAdmin custom claim.
-            </p>
+            <>
+              <p className="muted">
+                Ask the site owner to configure Firebase Admin credentials and
+                grant your UID the superAdmin custom claim.
+              </p>
+              <button
+                type="button"
+                className="button button-outline submit-button"
+                onClick={() => {
+                  if (auth) void signOut(auth);
+                }}
+              >
+                Sign out
+              </button>
+            </>
           )}
+          <div className="admin-login-footer">
+            <Link href="/" className="admin-login-back">
+              <ArrowLeft size={16} />
+              Back to website
+            </Link>
+            {!user && (
+              <button
+                type="button"
+                form="admin-login-form"
+                onClick={reset}
+                className="text-link admin-login-forgot"
+              >
+                Forgot password?
+              </button>
+            )}
+          </div>
+        </div>
         </div>
       ) : (
         <div className="admin-layout">
-          <aside className="admin-sidebar">
-            {[
-              "Overview",
-              "Pages & layout",
-              "Home",
-              "About us",
-              "Colleges",
-              "Gallery",
-              "Contact",
-              "Contact & socials",
-              "Site settings",
-              "Security",
-              "Enquiries",
-              "Advanced",
-            ].map((x) => (
-              <button
-                key={x}
-                className={section === x ? "active" : ""}
-                onClick={() => navigate(x)}
-              >
-                {x}
-              </button>
+          <aside className="admin-sidebar" aria-label="Content studio sections">
+            {NAV.map((group) => (
+              <div key={group.group} className="studio-nav-group">
+                <p className="studio-nav-label">{group.group}</p>
+                {group.items.map(({ id, icon: Icon, hint }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={section === id ? "active" : ""}
+                    aria-current={section === id ? "page" : undefined}
+                    title={hint}
+                    onClick={() => navigate(id)}
+                  >
+                    <Icon size={18} aria-hidden="true" />
+                    <span>{id === "Advanced" ? "Backup & restore" : id}</span>
+                    {id === "Colleges" && (
+                      <span className="studio-nav-badge">
+                        {content.colleges.length}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
             ))}
+            <div className="studio-nav-foot">
+              <span className={dirty ? "studio-dot is-dirty" : "studio-dot"} />
+              {dirty ? "Unsaved changes" : "Everything is saved"}
+            </div>
           </aside>
           <div className="admin-main">
-            <div className="admin-toolbar">
-              <div>
-                <h1>{section}</h1>
-                <span className="muted">
-                  {dirty
-                    ? "Unsaved changes"
-                    : `Saved content · revision ${revision}`}
-                </span>
-              </div>
-              <div className="actions">
-                <button
-                  className="button button-outline"
-                  disabled={busy}
-                  onClick={async () => {
-                    if (
-                      dirty &&
-                      !window.confirm("Discard your unsaved edits and reload?")
-                    )
-                      return;
-                    try {
-                      const data = await api("/api/admin/content");
-                      setContent(data.content);
-                      setCatalogue(data.catalogue ?? {});
-                      setRevision(data.revision);
-                      setDirty(false);
-                      setEditing(null);
-                      if (section === "Advanced")
-                        setJson(JSON.stringify(data.content, null, 2));
-                    } catch (e) {
-                      setError((e as Error).message);
+            <div className="studio-toolbar">
+              <div className="studio-toolbar-row">
+                <div className="studio-title">
+                  <p className="studio-crumb">{info.group}</p>
+                  <h1>
+                    {section === "Advanced" ? "Backup & restore" : section}
+                  </h1>
+                  <p className="studio-toolbar-hint">{info.hint}</p>
+                </div>
+                <div className="studio-actions">
+                  <span
+                    className={dirty ? "studio-status is-dirty" : "studio-status"}
+                    role="status"
+                  >
+                    {dirty ? (
+                      <>
+                        <CircleAlert size={15} /> Unsaved changes
+                      </>
+                    ) : (
+                      <>
+                        <CircleCheck size={15} /> Saved · version {revision}
+                      </>
+                    )}
+                  </span>
+                  {viewPath && (
+                    <Link
+                      href={viewPath}
+                      target="_blank"
+                      className="studio-btn ghost"
+                      title="Open the published page in a new tab"
+                    >
+                      <ExternalLink size={16} />
+                      <span>View on site</span>
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    className="studio-btn ghost"
+                    disabled={!history.length || busy}
+                    onClick={undo}
+                    title="Undo your last change (Ctrl+Z)"
+                  >
+                    <Undo2 size={16} />
+                    <span>Undo</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="studio-btn ghost"
+                    disabled={busy}
+                    onClick={discard}
+                    title={
+                      dirty
+                        ? "Throw away unsaved changes"
+                        : "Load the latest published content"
                     }
-                  }}
-                >
-                  Reload
-                </button>
-                <button
-                  className="button"
-                  disabled={busy || !dirty}
-                  onClick={save}
-                >
-                  {busy ? "Working…" : "Save changes"}
-                </button>
+                  >
+                    <RotateCcw size={16} />
+                    <span>{dirty ? "Discard" : "Reload"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="studio-btn primary"
+                    disabled={busy || !dirty}
+                    onClick={save}
+                    title="Publish your changes (Ctrl+S)"
+                  >
+                    <Save size={16} />
+                    <span>{busy ? "Saving…" : "Save changes"}</span>
+                  </button>
+                </div>
               </div>
+              {(error || notice) && (
+                <div
+                  className={error ? "studio-message is-error" : "studio-message"}
+                  role={error ? "alert" : "status"}
+                >
+                  {error ? <CircleAlert size={18} /> : <CircleCheck size={18} />}
+                  <p>{error || notice}</p>
+                  <button
+                    type="button"
+                    aria-label="Dismiss message"
+                    onClick={() => {
+                      setError("");
+                      setNotice("");
+                    }}
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              )}
             </div>
             {mode === "preview" && (
               <div className="admin-notice">
@@ -582,21 +880,11 @@ export function AdminStudio({
                 images, and receive enquiries.
               </div>
             )}
-            {error && (
-              <p className="form-error" role="alert">
-                {error}
-              </p>
-            )}
-            {notice && (
-              <div className="admin-notice" role="status">
-                {notice}
-              </div>
-            )}
             {section === "Security" && user && (
               <AdminPasswordForm key={user.uid} user={user} />
             )}
             {section === "Overview" && (
-              <>
+              <div className="studio-overview">
                 <div className="admin-summary">
                   <div>
                     <span>Colleges</span>
@@ -622,28 +910,99 @@ export function AdminStudio({
                     </strong>
                   </div>
                 </div>
-                <div className="admin-fieldset" style={{ marginTop: 25 }}>
-                  <h2>Make it yours.</h2>
-                  <p>
-                    Edit each page’s copy, buttons, links, and image paths.
-                    Manage colleges and upload up to 10 photos for each. Use
-                    Site settings for navigation, branding, and interface
-                    labels.
-                  </p>
-                  <p>
-                    Changes remain in this session until you choose Save
-                    changes. Enquiry status changes are saved immediately.
-                  </p>
-                  <p className="muted">
-                    Content is published directly to the public website when
-                    saved. Always verify current college approvals, fees,
-                    contact information, and image permissions before launch.
-                  </p>
+                <section className="studio-panel">
+                  <h2>What would you like to do?</h2>
+                  <div className="studio-quick">
+                    {(
+                      [
+                        ["Home", "Edit the home page", "Headline, budget planner, FAQ"],
+                        ["Colleges", "Manage colleges", "Add, edit, photos, programmes"],
+                        ["Contact & socials", "Update contact details", "Phone, email, WhatsApp, socials"],
+                        ["Enquiries", "Read enquiries", "Follow up with students"],
+                        ["Pages & layout", "Arrange pages", "Reorder, hide or add sections"],
+                        ["Site settings", "Brand & settings", "Logo, menus, footer, SEO"],
+                      ] as const
+                    ).map(([id, title, text]) => {
+                      const Icon =
+                        NAV_ITEMS.find((item) => item.id === id)?.icon ?? Pencil;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          className="studio-quick-card"
+                          onClick={() => navigate(id)}
+                        >
+                          <span className="studio-quick-icon">
+                            <Icon size={20} />
+                          </span>
+                          <strong>{title}</strong>
+                          <span>{text}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+                <div className="studio-overview-grid">
+                  <section className="studio-panel">
+                    <h2>Launch checklist</h2>
+                    <p className="studio-hint">
+                      {checklist.filter(([done]) => done).length} of{" "}
+                      {checklist.length} done. Complete these before sharing the
+                      website with students.
+                    </p>
+                    <ul className="studio-checklist">
+                      {checklist.map(([done, text, target]) => (
+                        <li key={text} className={done ? "is-done" : ""}>
+                          {done ? (
+                            <CircleCheck size={19} />
+                          ) : (
+                            <CircleAlert size={19} />
+                          )}
+                          <span>{text}</span>
+                          {!done && (
+                            <button
+                              type="button"
+                              className="studio-link-button"
+                              onClick={() => navigate(target)}
+                            >
+                              Fix
+                            </button>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                  <section className="studio-panel">
+                    <h2>How editing works</h2>
+                    <ol className="studio-steps">
+                      <li>
+                        <strong>Choose a section</strong> from the menu on the
+                        left. Each part of a page is a card. Click a card to
+                        open it.
+                      </li>
+                      <li>
+                        <strong>Make your changes.</strong> Nothing is public
+                        yet, and <em>Undo</em> (Ctrl+Z) reverses any edit,
+                        addition or deletion.
+                      </li>
+                      <li>
+                        <strong>Press Save changes</strong> (Ctrl+S) to publish
+                        everything to the website. <em>View on site</em> opens
+                        the page so you can check it.
+                      </li>
+                    </ol>
+                    <p className="studio-hint">
+                      Enquiry status changes are saved immediately. Always
+                      confirm fees, approvals and image permissions with each
+                      college before publishing.
+                    </p>
+                  </section>
                 </div>
-              </>
+              </div>
             )}
             {section === "Pages & layout" && (
               <WebsitePagesEditor
+                key={resetKey}
                 editor={content.editor}
                 onChange={(editor) => change({ ...content, editor })}
                 upload={upload}
@@ -672,68 +1031,71 @@ export function AdminStudio({
             )}
             {pageKeys[section] && (
               <div className="admin-section">
-                {pageKeys[section].map((key) => (
-                  <FieldEditor
-                    key={key}
-                    value={
-                      (key === "contact"
-                        ? Object.fromEntries(
-                            Object.entries(content.contact).filter(
-                              ([field]) =>
-                                !["phone", "email", "address"].includes(field),
-                            ),
-                          )
-                        : content[key]) as unknown as Json
-                    }
-                    label={key}
-                    onChange={(value) =>
-                      change({
-                        ...content,
-                        [key]:
-                          key === "contact"
-                            ? { ...content.contact, ...(value as object) }
-                            : value,
-                      })
-                    }
-                  />
-                ))}
-                {section === "Home" && (
-                  <MediaField
-                    label="Hero image"
-                    value={content.hero.image}
-                    upload={upload}
-                    onChange={(image) =>
-                      change({ ...content, hero: { ...content.hero, image } })
-                    }
-                  />
-                )}
-                {section === "About us" && (
-                  <MediaField
-                    label="About image"
-                    value={content.about.image}
-                    upload={upload}
-                    onChange={(image) =>
-                      change({ ...content, about: { ...content.about, image } })
-                    }
-                  />
-                )}
+                <p className="studio-intro">
+                  Click a card to open it. Edits stay as a draft until you press{" "}
+                  <strong>Save changes</strong>.
+                </p>
                 {section === "Site settings" && (
                   <>
+                    <SectionCard
+                      title="Brand & identity"
+                      hint="Your brand name, tagline, logo and browser-tab icon."
+                      defaultOpen
+                    >
+                      <div className="studio-fields">
+                        {(["brand", "tagline", "announcement"] as const).map(
+                          (key) => (
+                            <FieldEditor
+                              key={key}
+                              name={key}
+                              parent="Site"
+                              value={content[key]}
+                              onChange={(value) =>
+                                change({ ...content, [key]: value as string })
+                              }
+                            />
+                          ),
+                        )}
+                      </div>
+                      <MediaField
+                        label="Site logo"
+                        value={content.brandLogo}
+                        upload={upload}
+                        onChange={(brandLogo) =>
+                          change({ ...content, brandLogo })
+                        }
+                      />
+                      <MediaField
+                        label="Favicon"
+                        value={content.editor.metadata.favicon}
+                        upload={upload}
+                        onChange={(favicon) =>
+                          change({
+                            ...content,
+                            editor: {
+                              ...content.editor,
+                              metadata: { ...content.editor.metadata, favicon },
+                            },
+                          })
+                        }
+                      />
+                    </SectionCard>
                     <FieldEditor
-                      label="Site text"
-                      value={content.editor.copy}
-                      onChange={(value) =>
+                      name="Visibility"
+                      value={content.editor.visibility}
+                      onChange={(visibility) =>
                         change({
                           ...content,
                           editor: {
                             ...content.editor,
-                            copy: value as SiteContent["editor"]["copy"],
+                            visibility:
+                              visibility as SiteContent["editor"]["visibility"],
                           },
                         })
                       }
                     />
                     <FieldEditor
-                      label="Search metadata"
+                      name="Search metadata"
                       value={{
                         title: content.editor.metadata.title,
                         description: content.editor.metadata.description,
@@ -754,79 +1116,141 @@ export function AdminStudio({
                         })
                       }
                     />
-                    <MediaField
-                      label="Favicon"
-                      value={content.editor.metadata.favicon}
-                      upload={upload}
-                      onChange={(favicon) =>
-                        change({
-                          ...content,
-                          editor: {
-                            ...content.editor,
-                            metadata: { ...content.editor.metadata, favicon },
-                          },
-                        })
-                      }
-                    />
-                    <MediaField
-                      label="Site logo"
-                      value={content.brandLogo}
-                      upload={upload}
-                      onChange={(brandLogo) =>
-                        change({ ...content, brandLogo })
-                      }
-                    />
-                    <FieldEditor
-                      label="Visibility"
-                      value={content.editor.visibility}
-                      onChange={(visibility) =>
-                        change({
-                          ...content,
-                          editor: {
-                            ...content.editor,
-                            visibility:
-                              visibility as SiteContent["editor"]["visibility"],
-                          },
-                        })
-                      }
-                    />
                   </>
                 )}
+                {pageKeys[section]
+                  .filter(
+                    (key) =>
+                      !(
+                        section === "Site settings" &&
+                        ["brand", "tagline", "announcement"].includes(key)
+                      ),
+                  )
+                  .map((key, i) => (
+                    <FieldEditor
+                      key={key}
+                      name={key}
+                      defaultOpen={i === 0 && section !== "Site settings"}
+                      value={
+                        (key === "contact"
+                          ? Object.fromEntries(
+                              Object.entries(content.contact).filter(
+                                ([field]) =>
+                                  !["phone", "email", "address"].includes(field),
+                              ),
+                            )
+                          : content[key]) as unknown as Json
+                      }
+                      onChange={(value) =>
+                        change({
+                          ...content,
+                          [key]:
+                            key === "contact"
+                              ? { ...content.contact, ...(value as object) }
+                              : value,
+                        })
+                      }
+                      extra={
+                        key === "hero" ? (
+                          <MediaField
+                            label="Hero photo"
+                            value={content.hero.image}
+                            upload={upload}
+                            onChange={(image) =>
+                              change({
+                                ...content,
+                                hero: { ...content.hero, image },
+                              })
+                            }
+                          />
+                        ) : key === "about" ? (
+                          <MediaField
+                            label="About photo"
+                            value={content.about.image}
+                            upload={upload}
+                            onChange={(image) =>
+                              change({
+                                ...content,
+                                about: { ...content.about, image },
+                              })
+                            }
+                          />
+                        ) : undefined
+                      }
+                    />
+                  ))}
+                {section === "Site settings" && (
+                  <FieldEditor
+                    name="Site text"
+                    value={content.editor.copy}
+                    onChange={(value) =>
+                      change({
+                        ...content,
+                        editor: {
+                          ...content.editor,
+                          copy: value as SiteContent["editor"]["copy"],
+                        },
+                      })
+                    }
+                  />
+                )}
                 {section === "Contact" && (
-                  <button
-                    className="small-button"
-                    onClick={() => navigate("Contact & socials")}
-                  >
-                    Manage contact details and social profiles
-                  </button>
+                  <div className="studio-callout">
+                    <Phone size={18} />
+                    <p>
+                      Phone numbers, email, address, social links and WhatsApp
+                      are edited in <strong>Contact & socials</strong>.
+                    </p>
+                    <button
+                      type="button"
+                      className="studio-btn ghost"
+                      onClick={() => navigate("Contact & socials")}
+                    >
+                      Open Contact & socials
+                    </button>
+                  </div>
                 )}
                 {section === "Gallery" && (
-                  <p className="muted">
-                    Gallery photographs come from college albums. Manage them in
-                    Colleges.
-                  </p>
+                  <div className="studio-callout">
+                    <Images size={18} />
+                    <p>
+                      Gallery photos come from each college’s album. Add or
+                      remove them under <strong>Colleges → Edit</strong>.
+                    </p>
+                    <button
+                      type="button"
+                      className="studio-btn ghost"
+                      onClick={() => navigate("Colleges")}
+                    >
+                      Open Colleges
+                    </button>
+                  </div>
                 )}
               </div>
             )}
             {section === "Colleges" &&
               (current ? (
-                <div className="admin-section">
-                  <button
-                    className="small-button"
-                    onClick={() => setEditing(null)}
+                <div className="admin-section" key={current.id}>
+                  <div className="studio-editing-head">
+                    <button
+                      type="button"
+                      className="studio-btn ghost"
+                      onClick={() => setEditing(null)}
+                    >
+                      <ArrowLeft size={16} />
+                      <span>All colleges</span>
+                    </button>
+                    <div>
+                      <p className="studio-crumb">Editing college</p>
+                      <h2>{current.name}</h2>
+                    </div>
+                  </div>
+                  <SectionCard
+                    title="Basic information"
+                    hint="Name, location, introduction and how this college appears in lists."
+                    defaultOpen
                   >
-                    Back to colleges
-                  </button>
-                  <h2 style={{ marginTop: 25 }}>{current.name}</h2>
-                  <Link
-                    className="text-link"
-                    href={`/colleges/${current.id}`}
-                    target="_blank"
-                  >
-                    View saved college page
-                  </Link>
-                  <fieldset className="admin-fieldset">
-                    <legend>College details</legend>
+                    <div className="studio-fields">
                     {(
                       [
                         "name",
@@ -839,16 +1263,20 @@ export function AdminStudio({
                     ).map((key) => (
                       <FieldEditor
                         key={key}
-                        label={key}
+                        name={key}
+                        parent="college"
                         value={current[key]}
                         onChange={(v) =>
                           updateCollege(index, { ...current, [key]: v })
                         }
                       />
                     ))}
-                    <label>
-                      Study area
+                    <div className="studio-field">
+                    <label htmlFor="college-category">Study area</label>
+                    <p className="studio-hint">Used for the study-area filter and cards.</p>
+                    <div className="studio-input">
                       <select
+                        id="college-category"
                         value={current.category}
                         onChange={(e) =>
                           updateCollege(index, {
@@ -861,10 +1289,16 @@ export function AdminStudio({
                           <option key={x}>{x}</option>
                         ))}
                       </select>
-                    </label>
-                    <label>
-                      Course summary / legacy fallback (one per line)
+                    </div>
+                    </div>
+                    <div className="studio-field">
+                    <label htmlFor="college-courses">Short course list</label>
+                    <p className="studio-hint">
+                      One per line. Shown only when no detailed programmes are listed below.
+                    </p>
+                    <div className="studio-input">
                       <textarea
+                        id="college-courses"
                         rows={4}
                         value={current.courses.join("\n")}
                         onChange={(e) =>
@@ -874,10 +1308,12 @@ export function AdminStudio({
                           })
                         }
                       />
-                    </label>
-                    <label className="checkbox">
+                    </div>
+                    </div>
+                    <label className="studio-switch">
                       <input
                         type="checkbox"
+                        role="switch"
                         checked={current.featured}
                         onChange={(e) =>
                           updateCollege(index, {
@@ -886,36 +1322,26 @@ export function AdminStudio({
                           })
                         }
                       />
-                      Feature on the home page (first three featured colleges
-                      are displayed)
+                      <span className="studio-switch-track" aria-hidden="true" />
+                      <span>
+                        Feature on the home page
+                        <small>The first three featured colleges are shown on the home page.</small>
+                      </span>
                     </label>
-                  </fieldset>
-                  <PageLayoutEditor
-                    layout={current.details.layout}
-                    builtIns={pageSections.college}
-                    upload={upload}
-                    onChange={(layout) =>
-                      updateCollege(index, {
-                        ...current,
-                        details: { ...current.details, layout },
-                      })
-                    }
-                  />
-                  <CollegeDetailsEditor
-                    value={current.details}
-                    onChange={(details) =>
-                      updateCollege(index, { ...current, details })
-                    }
-                  />
-                  <fieldset className="admin-fieldset">
-                    <legend>
-                      Campus photographs ({current.images.length}/10)
-                    </legend>
+                    </div>
+                  </SectionCard>
+                  <SectionCard
+                    title={`Campus photographs (${current.images.length}/10)`}
+                    hint="The first photo is the cover on cards. Up to 10 photos, JPEG/PNG/WebP, 5 MB each."
+                    defaultOpen
+                  >
                     <div className="upload-grid">
                       {current.images.map((url, i) => (
                         <div key={`${url}-${i}`} className="upload-item">
                           <img src={url} alt={`${current.name} ${i + 1}`} />
                           <button
+                            type="button"
+                            title="Remove photo (you can undo this)"
                             aria-label={`Remove photograph ${i + 1}`}
                             onClick={() =>
                               updateCollege(index, {
@@ -926,8 +1352,9 @@ export function AdminStudio({
                               })
                             }
                           >
-                            <X size={16} />
+                            <Trash2 size={15} />
                           </button>
+                          {i === 0 && <span className="studio-cover-badge">Cover</span>}
                           {i > 0 && (
                             <button
                               className="reorder"
@@ -987,10 +1414,13 @@ export function AdminStudio({
                           Add available campus photos from starter catalogue
                         </button>
                       )}
-                    <p className="muted">
-                      The first photo is the cover. Upload up to 10 images, each
-                      at most 5 MB.
-                    </p>
+                    <label className="studio-upload">
+                      <Plus size={18} />
+                      <span>
+                        {current.images.length >= 10
+                          ? "Album is full (10 of 10). Remove a photo to add another."
+                          : "Upload photos"}
+                      </span>
                     <input
                       type="file"
                       multiple
@@ -1002,13 +1432,53 @@ export function AdminStudio({
                         e.target.value = "";
                       }}
                     />
-                  </fieldset>
+                    </label>
+                  </SectionCard>
+                  <SectionCard
+                    title="Programmes, facts & sources"
+                    hint="Detailed overview, admissions text, facts, streams and specialisations, fees information and source links."
+                  >
+                  <CollegeDetailsEditor
+                    value={current.details}
+                    onChange={(details) =>
+                      updateCollege(index, { ...current, details })
+                    }
+                  />
+                  </SectionCard>
+                  <SectionCard
+                    title="Page sections (advanced)"
+                    hint="Reorder or hide sections of this college’s page, or add your own."
+                  >
+                  <PageLayoutEditor
+                    layout={current.details.layout}
+                    builtIns={pageSections.college}
+                    upload={upload}
+                    onChange={(layout) =>
+                      updateCollege(index, {
+                        ...current,
+                        details: { ...current.details, layout },
+                      })
+                    }
+                  />
+                  </SectionCard>
+
                 </div>
               ) : (
                 <>
+                  <div className="studio-list-toolbar">
+                    <label className="studio-search">
+                      <Search size={17} />
+                      <input
+                        type="search"
+                        placeholder="Search colleges by name, place or study area"
+                        aria-label="Search colleges"
+                        value={collegeQuery}
+                        onChange={(e) => setCollegeQuery(e.target.value)}
+                      />
+                    </label>
                   <button
-                    className="button"
-                    style={{ marginBottom: 25 }}
+                    type="button"
+                    className="studio-btn primary"
                     onClick={() => {
                       const id = `college-${Date.now()}`;
                       change({
@@ -1036,31 +1506,64 @@ export function AdminStudio({
                     }}
                   >
                     <Plus size={18} />
-                    Add college
+                    <span>Add college</span>
                   </button>
+                  </div>
+                  <p className="studio-hint">
+                    Showing {listedColleges.length} of {content.colleges.length}{" "}
+                    colleges. ★ marks colleges featured on the home page.
+                  </p>
+                  {!listedColleges.length && (
+                    <p className="studio-empty">
+                      No colleges match “{collegeQuery}”.
+                    </p>
+                  )}
                   <div className="admin-college-list">
-                    {content.colleges.map((x) => (
+                    {listedColleges.map((x) => (
                       <div className="admin-college-row" key={x.id}>
-                        {x.images[0] && <img src={x.images[0]} alt="" />}
-                        <div>
-                          <h3>{x.name}</h3>
+                        {x.images[0] ? (
+                          <img src={x.images[0]} alt="" />
+                        ) : (
+                          <span className="studio-no-photo">
+                            <Images size={20} />
+                          </span>
+                        )}
+                        <div className="studio-college-info">
+                          <h3>
+                            {x.featured && (
+                              <Star
+                                size={15}
+                                className="studio-star"
+                                aria-label="Featured"
+                              />
+                            )}
+                            {x.name}
+                          </h3>
                           <p>
-                            {x.location} · {x.images.length}/10 photos
+                            <span className="studio-chip">{x.category}</span>
+                            {x.location} · {x.images.length}/10 photos ·{" "}
+                            {x.details.streams.length} programmes
                           </p>
                         </div>
                         <div className="actions">
                           <button
-                            className="small-button"
-                            onClick={() => setEditing(x.id)}
+                            type="button"
+                            className="studio-btn ghost"
+                            onClick={() => {
+                              setEditing(x.id);
+                              window.scrollTo({ top: 0 });
+                            }}
                           >
-                            Edit
+                            <Pencil size={15} />
+                            <span>Edit</span>
                           </button>
                           <button
-                            className="small-button danger"
+                            type="button"
+                            className="studio-btn danger"
                             onClick={() => {
                               if (
                                 window.confirm(
-                                  `Remove ${x.name}? Save changes to publish this removal.`,
+                                  `Remove ${x.name} and its photos from the website? You can undo this before saving.`,
                                 )
                               )
                                 change({
@@ -1071,7 +1574,8 @@ export function AdminStudio({
                                 });
                             }}
                           >
-                            Remove
+                            <Trash2 size={15} />
+                            <span>Remove</span>
                           </button>
                         </div>
                       </div>

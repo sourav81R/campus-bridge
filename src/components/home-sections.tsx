@@ -29,7 +29,7 @@ const inr = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value);
 
-function Appear({
+export function Appear({
   children,
   className = "",
   delay = 0,

@@ -202,3 +202,131 @@ export const defaultBudgetOptions = [
   "₹1.5–2 lakh per year",
   "Above ₹2 lakh per year",
 ];
+
+/* ---------- Home hero search & About page extras ------------------------- */
+export const defaultHeroExtras = {
+  searchPlaceholder: "Search a college, course or town",
+  searchLabel: "Search",
+  popularLabel: "Popular:",
+  campusesLabel: "JIS Group campuses to explore",
+};
+export const heroExtrasShape = {
+  searchPlaceholder: copy.default(defaultHeroExtras.searchPlaceholder),
+  searchLabel: copy.default(defaultHeroExtras.searchLabel),
+  popularLabel: copy.default(defaultHeroExtras.popularLabel),
+  campusesLabel: copy.default(defaultHeroExtras.campusesLabel),
+};
+
+export const defaultAboutExtras = {
+  highlights: [
+    "Independent, student-first guidance",
+    "Every JIS Group college in one place",
+    "Budget-conscious admission planning",
+  ],
+  primaryLabel: "Explore colleges",
+  primaryHref: "/colleges",
+  secondaryLabel: "Talk to a counsellor",
+  secondaryHref: "/contact",
+  visualBadge: "Independent guidance",
+  statColleges: "JIS Group colleges",
+  statAreas: "study areas",
+  servicesEyebrow: "HOW WE HELP",
+  servicesTitle: "Guidance for every step of your admission.",
+  servicesDescription:
+    "From the first shortlist to the final document check, we help you ask the right questions and make a confident, affordable choice.",
+  services: [
+    {
+      title: "College shortlisting",
+      body: "Explore every JIS Group campus and build a shortlist around your interests, location and budget.",
+    },
+    {
+      title: "Programme guidance",
+      body: "Understand streams, specialisations and the qualification each programme leads to.",
+    },
+    {
+      title: "Fee & budget planning",
+      body: "Work out the full cost of study (tuition, accommodation, transport and exams) before you commit.",
+    },
+    {
+      title: "Scholarships & loans",
+      body: "Learn which scholarship, concession and education-loan questions to raise with the college.",
+    },
+    {
+      title: "Application support",
+      body: "Prepare for the admission process and the documents colleges usually ask for.",
+    },
+    {
+      title: "Side-by-side comparison",
+      body: "Compare locations, study areas and programmes across the campuses you are considering.",
+    },
+  ],
+  processEyebrow: "HOW IT WORKS",
+  processTitle: "Four simple steps to the right campus.",
+  process: [
+    {
+      title: "Tell us about you",
+      body: "Share what you want to study, where you would like to be and the budget you are planning for.",
+    },
+    {
+      title: "Explore & compare",
+      body: "Browse colleges and programmes, shortlist favourites and compare them side by side.",
+    },
+    {
+      title: "Plan the cost",
+      body: "Ask each college for its written fee structure and estimate the full cost with our budget planner.",
+    },
+    {
+      title: "Apply with confidence",
+      body: "Confirm eligibility, approvals and documents directly with your chosen college, then apply.",
+    },
+  ],
+  valuesEyebrow: "WHAT WE STAND FOR",
+  valuesTitle: "Honest guidance you can rely on.",
+  coverageEyebrow: "COLLEGES WE COVER",
+  coverageTitle: "Every JIS Group college, in one place.",
+  coverageDescription:
+    "Engineering, pharmacy and hospitality campuses across West Bengal. Select a college to see its programmes and campus photos.",
+  coverageCompare: "Compare colleges",
+  coverageBrowse: "Browse all colleges",
+};
+const aboutItem = z.object({ title: copy, body: copy });
+// Same rule as schema.ts safeLink (kept local to avoid a circular import).
+const link = z
+  .string()
+  .max(1000)
+  .refine(
+    (v) =>
+      v === "" ||
+      /^\/(?!\/)/.test(v) ||
+      /^https:\/\//.test(v) ||
+      /^mailto:[^\s]+$/.test(v) ||
+      /^tel:\+?[\d -]+$/.test(v),
+    "Use a relative path, HTTPS, email, or telephone link",
+  );
+export const aboutExtrasShape = {
+  highlights: z
+    .array(z.string().trim().min(1).max(120))
+    .max(6)
+    .default(defaultAboutExtras.highlights),
+  primaryLabel: copy.default(defaultAboutExtras.primaryLabel),
+  primaryHref: link.default(defaultAboutExtras.primaryHref),
+  secondaryLabel: copy.default(defaultAboutExtras.secondaryLabel),
+  secondaryHref: link.default(defaultAboutExtras.secondaryHref),
+  visualBadge: copy.default(defaultAboutExtras.visualBadge),
+  statColleges: copy.default(defaultAboutExtras.statColleges),
+  statAreas: copy.default(defaultAboutExtras.statAreas),
+  servicesEyebrow: copy.default(defaultAboutExtras.servicesEyebrow),
+  servicesTitle: copy.default(defaultAboutExtras.servicesTitle),
+  servicesDescription: copy.default(defaultAboutExtras.servicesDescription),
+  services: z.array(aboutItem).max(12).default(defaultAboutExtras.services),
+  processEyebrow: copy.default(defaultAboutExtras.processEyebrow),
+  processTitle: copy.default(defaultAboutExtras.processTitle),
+  process: z.array(aboutItem).max(8).default(defaultAboutExtras.process),
+  valuesEyebrow: copy.default(defaultAboutExtras.valuesEyebrow),
+  valuesTitle: copy.default(defaultAboutExtras.valuesTitle),
+  coverageEyebrow: copy.default(defaultAboutExtras.coverageEyebrow),
+  coverageTitle: copy.default(defaultAboutExtras.coverageTitle),
+  coverageDescription: copy.default(defaultAboutExtras.coverageDescription),
+  coverageCompare: copy.default(defaultAboutExtras.coverageCompare),
+  coverageBrowse: copy.default(defaultAboutExtras.coverageBrowse),
+};

@@ -4,7 +4,9 @@ import { defaultWebsiteEditor } from "./page-builder";
 import { defaultCollegeDetailLabels } from "./schema";
 import { catalogueDetails, cataloguePhotos } from "./college-catalogue";
 import {
+  defaultAboutExtras,
   defaultAffordability,
+  defaultHeroExtras,
   defaultBudgetOptions,
   defaultDiscover,
   defaultFaq,
@@ -80,6 +82,8 @@ export const seedContent: SiteContent = {
     emailPlaceholder: "you@example.com",
     messagePlaceholder: "Your preferred course, budget, or questions…",
     exploringOption: "I’m still exploring",
+    collegePlaceholder: "Select a college",
+    requiredNote: "Required fields",
     sending: "Sending…",
     skipContent: "Skip to content",
     previousPhoto: "Previous photograph",
@@ -104,6 +108,7 @@ export const seedContent: SiteContent = {
     secondaryLabel: "Talk to a counsellor",
     secondaryHref: "/contact",
     imageCaption: "JIS College of Engineering · Kalyani",
+    ...defaultHeroExtras,
   },
   home: {
     collegesEyebrow: "FIND YOUR FIT",
@@ -151,6 +156,7 @@ export const seedContent: SiteContent = {
         body: "Verify admission criteria and programme approvals directly with the college.",
       },
     ],
+    ...defaultAboutExtras,
   },
   collegesPage: {
     eyebrow: "EXPLORE YOUR POSSIBILITIES",
