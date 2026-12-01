@@ -4,8 +4,6 @@ An independent admission-guidance website that helps students explore every **JI
 
 Built with Next.js (App Router), React, MongoDB/GridFS and Firebase Authentication. All public copy, colleges, photos and page layouts are editable from the `/admin` content studio, so no code change is needed to update the site.
 
-![Home page](docs/home-desktop.png)
-
 ## What students can do
 
 | Feature | Where |
@@ -18,10 +16,6 @@ Built with Next.js (App Router), React, MongoDB/GridFS and Firebase Authenticati
 | Send an enquiry with an optional annual-budget range. Enquiry links from a programme or the planner prefill the message. | `/contact` |
 
 CampusBridge never invents fees, scholarship amounts, rankings, placement rates or admission guarantees. The planner uses figures the student enters, and all copy points students to the institution's official fee structure.
-
-| Compare | Budget planner | College page (mobile) |
-| --- | --- | --- |
-| ![Compare](docs/compare-desktop.png) | ![Budget planner](docs/budget-planner.png) | ![College page](docs/college-detail-mobile.png) |
 
 ## Run locally
 
