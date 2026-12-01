@@ -1,0 +1,363 @@
+{
+  "jis-college": {
+    "profiles": [
+      {
+        "portal": "Collegedunia",
+        "url": "https://collegedunia.com/college/45696-jis-college-of-engineering-jisce-kolkata"
+      },
+      {
+        "portal": "Shiksha",
+        "url": "https://www.shiksha.com/college/jis-college-of-engineering-kalyani-kolkata-38245"
+      },
+      {
+        "portal": "Careers360",
+        "url": "https://www.careers360.com/colleges/jis-college-of-engineering-nadia"
+      },
+      {
+        "portal": "CollegeDekho",
+        "url": "https://www.collegedekho.com/colleges/jis-kalyani"
+      }
+    ],
+    "information": [
+      {
+        "title": "Campus facilities",
+        "body": "The gallery shows teaching spaces and academic facilities, including labs and the library.",
+        "sourceUrl": "https://www.shiksha.com/college/jis-college-of-engineering-kalyani-kolkata-38245/gallery",
+        "sourceLabel": "Shiksha"
+      },
+      {
+        "title": "Published tuition figures",
+        "body": "Shiksha lists MCA tuition at ₹3,08,100 and a B.E./B.Tech tuition range of ₹3.01 lakh to ₹6.95 lakh across listed options. These are programme totals in the portal’s tables. Ask JISCE for a current breakdown of tuition, one-time charges and accommodation.",
+        "sourceLabel": "Shiksha",
+        "sourceUrl": "https://www.shiksha.com/college/jis-college-of-engineering-kalyani-kolkata-38245/fees",
+        "asOf": "Portal fee guide labelled 2027"
+      }
+    ]
+  },
+  "narula": {
+    "profiles": [
+      {
+        "portal": "Collegedunia",
+        "url": "https://collegedunia.com/college/14438-narula-institute-of-technology-nit-agarpara-kolkata"
+      },
+      {
+        "portal": "Shiksha",
+        "url": "https://www.shiksha.com/college/nit-narula-institute-of-technology-agorpara-kolkata-34193"
+      },
+      {
+        "portal": "Careers360",
+        "url": "https://www.careers360.com/colleges/narula-institute-of-technology-agarpara"
+      },
+      {
+        "portal": "CollegeDekho",
+        "url": "https://www.collegedekho.com/colleges/narula-institute-of-technology"
+      }
+    ],
+    "information": [
+      {
+        "title": "Campus facilities",
+        "body": "The gallery includes campus buildings, hostel spaces, laboratories and library facilities.",
+        "sourceUrl": "https://www.shiksha.com/college/nit-narula-institute-of-technology-agorpara-kolkata-34193/gallery",
+        "sourceLabel": "Shiksha"
+      },
+      {
+        "title": "Career preparation",
+        "body": "CollegeDekho describes a placement cell that runs workshops, guest talks and seminars to help students prepare for recruitment.",
+        "sourceLabel": "CollegeDekho",
+        "sourceUrl": "https://www.collegedekho.com/colleges/narula-institute-of-technology",
+        "asOf": ""
+      }
+    ]
+  },
+  "gnit": {
+    "profiles": [
+      {
+        "portal": "Collegedunia",
+        "url": "https://collegedunia.com/college/45144-guru-nanak-institute-of-technology-gnit-kolkata"
+      },
+      {
+        "portal": "Shiksha",
+        "url": "https://www.shiksha.com/college/guru-nanak-institute-of-technology-gnit-sodepur-kolkata-34192"
+      },
+      {
+        "portal": "Careers360",
+        "url": "https://www.careers360.com/colleges/guru-nanak-institute-of-technology-kolkata"
+      },
+      {
+        "portal": "CollegeDekho",
+        "url": "https://www.collegedekho.com/colleges/guru-nanak-institute-of-technology-gnit-kolkata"
+      }
+    ],
+    "information": [
+      {
+        "title": "Campus facilities",
+        "body": "The facilities listing describes specialised computing laboratories, a central and digital library, sports facilities and a health centre.",
+        "sourceUrl": "https://www.shiksha.com/college/guru-nanak-institute-of-technology-gnit-sodepur-kolkata-34192/infrastructure",
+        "sourceLabel": "Shiksha"
+      }
+    ]
+  },
+  "surtech": {
+    "profiles": [
+      {
+        "portal": "Collegedunia",
+        "url": "https://collegedunia.com/college/13406-dr-sudhir-chandra-sur-institute-of-technology-and-sports-complex-surtech-kolkata"
+      },
+      {
+        "portal": "Shiksha",
+        "url": "https://www.shiksha.com/college/sur-institute-of-technology-and-sports-complex-dum-dum-kolkata-34175"
+      },
+      {
+        "portal": "Careers360",
+        "url": "https://www.careers360.com/colleges/dr-sudhir-chandra-sur-institute-of-technology-and-sports-complex-kolkata"
+      },
+      {
+        "portal": "CollegeDekho",
+        "url": "https://www.collegedekho.com/colleges/dr-sudhir-chandra-sur-degree-engineering-college"
+      }
+    ],
+    "information": [
+      {
+        "title": "Admission routes",
+        "body": "Careers360 describes an admission process that varies by programme. Check the college’s current eligibility and application steps for the B.Tech, M.Tech or diploma route you want.",
+        "sourceUrl": "https://www.careers360.com/colleges/dr-sudhir-chandra-sur-institute-of-technology-and-sports-complex-kolkata?gallery=true",
+        "sourceLabel": "Careers360"
+      },
+      {
+        "title": "Scholarships and financing",
+        "body": "The institute’s admissions menu links to scholarship information and the Student Credit Card route, alongside eligibility, entrance exam and document guidance.",
+        "sourceUrl": "https://www.surtech.edu.in/courses-offered.php",
+        "sourceLabel": "SurTech"
+      }
+    ]
+  },
+  "gkcem": {
+    "profiles": [
+      {
+        "portal": "Collegedunia",
+        "url": "https://collegedunia.com/college/13635-greater-kolkata-college-of-engineering-and-management-gkcem-baruipur"
+      },
+      {
+        "portal": "Shiksha",
+        "url": "https://www.shiksha.com/college/greater-kolkata-college-of-engineering-and-management-baruipur-47794"
+      },
+      {
+        "portal": "Careers360",
+        "url": "https://www.careers360.com/colleges/greater-kolkata-college-of-engineering-and-management-baruipur"
+      },
+      {
+        "portal": "CollegeDekho",
+        "url": "https://www.collegedekho.com/colleges/greater-kolkata-college-of-engineering-and-management"
+      }
+    ],
+    "information": [
+      {
+        "title": "Campus facilities",
+        "body": "The facilities listing describes departmental labs, workshops, a central library with a reading room and book bank, and separate hostels.",
+        "sourceUrl": "https://www.careers360.com/colleges/greater-kolkata-college-of-engineering-and-management-baruipur/facilities",
+        "sourceLabel": "Careers360"
+      }
+    ]
+  },
+  "aec": {
+    "profiles": [
+      {
+        "portal": "Collegedunia",
+        "url": "https://collegedunia.com/college/12891-asansol-engineering-college-aec-asansol"
+      },
+      {
+        "portal": "Shiksha",
+        "url": "https://www.shiksha.com/college/asansol-engineering-college-24061"
+      },
+      {
+        "portal": "Careers360",
+        "url": "https://www.careers360.com/colleges/asansol-engineering-college-asansol"
+      },
+      {
+        "portal": "CollegeDekho",
+        "url": "https://www.collegedekho.com/colleges/asansol-engineering-college"
+      }
+    ],
+    "information": [
+      {
+        "title": "Campus facilities",
+        "body": "CollegeDekho lists departmental seminar rooms, teaching labs, library facilities and separate hostel accommodation.",
+        "sourceUrl": "https://www.collegedekho.com/colleges/asansol-engineering-college-campus",
+        "sourceLabel": "CollegeDekho"
+      }
+    ]
+  },
+  "abacus": {
+    "profiles": [
+      {
+        "portal": "Collegedunia",
+        "url": "https://collegedunia.com/college/12698-abacus-institute-of-engineering-and-management-hooghly"
+      },
+      {
+        "portal": "Shiksha",
+        "url": "https://www.shiksha.com/college/abacus-institute-of-engineering-and-management-hooghly-47775"
+      },
+      {
+        "portal": "Careers360",
+        "url": "https://www.careers360.com/colleges/abacus-institute-of-engineering-and-management-hooghly"
+      },
+      {
+        "portal": "CollegeDekho",
+        "url": "https://www.collegedekho.com/colleges/abacus-institute-of-engineering-and-management"
+      }
+    ],
+    "information": [
+      {
+        "title": "Campus facilities",
+        "body": "CollegeDekho lists engineering workshops and labs, a library book bank, sports grounds and separate hostels. Its campus profile also mentions transport to the nearby railway station.",
+        "sourceUrl": "https://www.collegedekho.com/colleges/abacus-institute-of-engineering-and-management-campus",
+        "sourceLabel": "CollegeDekho"
+      }
+    ],
+    "photoCredits": [
+      {
+        "label": "Collegedunia campus gallery",
+        "url": "https://collegedunia.com/college/12698-abacus-institute-of-engineering-and-management-hooghly/gallery"
+      }
+    ]
+  },
+  "gmit": {
+    "profiles": [
+      {
+        "portal": "Collegedunia",
+        "url": "https://collegedunia.com/college/28335-gargi-memorial-institute-of-technology-gmit-kolkata"
+      },
+      {
+        "portal": "Shiksha",
+        "url": "https://www.shiksha.com/college/gargi-memorial-institute-of-technology-baruipur-kolkata-37028"
+      },
+      {
+        "portal": "Careers360",
+        "url": "https://www.careers360.com/colleges/gargi-memorial-institute-of-technology-baruipur"
+      },
+      {
+        "portal": "CollegeDekho",
+        "url": "https://www.collegedekho.com/colleges/gargi-memorial-institute-of-technology"
+      }
+    ],
+    "information": [
+      {
+        "title": "Admission routes",
+        "body": "Choose a B.Tech discipline or engineering diploma. For the application, prepare your contact details and academic record, including your board or university, aggregate marks or CGPA, and passing year.",
+        "sourceUrl": "https://gmitkolkata.edu.in/apply",
+        "sourceLabel": "GMIT admissions"
+      },
+      {
+        "title": "Scholarships and financing",
+        "body": "GMIT lists the Swami Vivekananda Merit-cum-Means, Kanyashree and Oasis scholarship schemes, among other options. Awards depend on each scheme’s rules. The West Bengal Student Credit Card is a separate education financing option.",
+        "sourceUrl": "https://gmitkolkata.edu.in/academics/scholarship",
+        "sourceLabel": "GMIT scholarship information"
+      }
+    ]
+  },
+  "gnipst": {
+    "profiles": [
+      {
+        "portal": "Collegedunia",
+        "url": "https://collegedunia.com/college/46141-guru-nanak-institute-of-pharmaceutical-science-and-technology-gnipst-kolkata"
+      },
+      {
+        "portal": "Shiksha",
+        "url": "https://www.shiksha.com/college/guru-nanak-institute-of-pharmaceutical-science-and-technology-sodepur-kolkata-47801"
+      },
+      {
+        "portal": "Careers360",
+        "url": "https://www.careers360.com/colleges/guru-nanak-institute-of-pharmaceutical-science-and-technology-kolkata"
+      },
+      {
+        "portal": "CollegeDekho",
+        "url": "https://www.collegedekho.com/colleges/guru-nanak-institute-of-pharmaceutical-science-and-technology"
+      }
+    ],
+    "information": [
+      {
+        "title": "Campus facilities",
+        "body": "Careers360 lists departmental laboratories, tutorial rooms, a language lab and a library with electronic resources. It also lists hostel accommodation and a medical care centre.",
+        "sourceUrl": "https://www.careers360.com/colleges/guru-nanak-institute-of-pharmaceutical-science-and-technology-kolkata/facilities",
+        "sourceLabel": "Careers360"
+      },
+      {
+        "title": "Official fee schedules",
+        "body": "The institute publishes programme-specific fee schedules for B.Pharm, lateral entry, M.Pharm and D.Pharm. Open the fee schedule for your entry route and confirm the current intake before budgeting.",
+        "sourceUrl": "https://www.gnipst.ac.in/pharmacy/fee-structure.php",
+        "sourceLabel": "GNIPST"
+      }
+    ]
+  },
+  "gnihm": {
+    "profiles": [
+      {
+        "portal": "Collegedunia",
+        "url": "https://collegedunia.com/college/7926-guru-nanak-institute-of-hotel-management-gnihm-kolkata"
+      },
+      {
+        "portal": "Shiksha",
+        "url": "https://www.shiksha.com/college/guru-nanak-institute-of-hotel-management-sodepur-kolkata-34146"
+      },
+      {
+        "portal": "Careers360",
+        "url": "https://www.careers360.com/colleges/guru-nanak-institute-of-hotel-management-kolkata"
+      },
+      {
+        "portal": "CollegeDekho",
+        "url": "https://www.collegedekho.com/colleges/gnihm"
+      }
+    ],
+    "information": [
+      {
+        "title": "Campus facilities",
+        "body": "Shiksha lists training restaurants and guest rooms for hospitality practice, along with a computer centre, library and hostel accommodation.",
+        "sourceUrl": "https://www.shiksha.com/college/guru-nanak-institute-of-hotel-management-sodepur-kolkata-34146",
+        "sourceLabel": "Shiksha"
+      },
+      {
+        "title": "Compare fees by programme",
+        "body": "The portal’s fee article compares hospitality programmes and lists accommodation separately. Ask GNIHM for a written fee schedule for your programme and entry year.",
+        "sourceLabel": "Collegedunia",
+        "sourceUrl": "https://collegedunia.com/news/gnihm-releases-fee-structure-for-multiple-management-courses-alertid-129391",
+        "asOf": ""
+      }
+    ]
+  },
+  "flemming": {
+    "profiles": [
+      {
+        "portal": "Collegedunia",
+        "url": "https://collegedunia.com/college/64576-flemming-college-of-pharmacy-kolkata"
+      },
+      {
+        "portal": "Shiksha",
+        "url": "https://www.shiksha.com/college/flemming-college-of-pharmacy-kolkata-208341"
+      },
+      {
+        "portal": "Careers360",
+        "url": "https://www.careers360.com/colleges/flemming-college-of-pharmacy-kolkata"
+      }
+    ],
+    "information": [
+      {
+        "title": "Pharmacy admission routes",
+        "body": "Careers360 has a dedicated B.Pharm course listing. Check the institution’s current entry criteria for regular B.Pharm, lateral entry and D.Pharm separately.",
+        "sourceUrl": "https://www.careers360.com/colleges/flemming-college-of-pharmacy-kolkata/bpharma-course",
+        "sourceLabel": "Careers360"
+      },
+      {
+        "title": "Campus facilities",
+        "body": "Careers360 lists a library, laboratories, smart classrooms, sports facilities and hostel accommodation.",
+        "sourceUrl": "https://www.careers360.com/colleges/flemming-college-of-pharmacy-kolkata?gallery=true",
+        "sourceLabel": "Careers360"
+      }
+    ],
+    "photoCredits": [
+      {
+        "label": "Collegedunia campus gallery",
+        "url": "https://collegedunia.com/college/64576-flemming-college-of-pharmacy-kolkata/gallery"
+      }
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "jis-college",
+    "url": "https://www.jiscollege.ac.in/assets/images/about-college.jpg",
+    "index": 1,
+    "path": "/images/jis-college-campus-1.webp",
+    "width": 810,
+    "height": 670
+  },
+  {
+    "id": "jis-college",
+    "url": "https://www.jisgroup.org/images/gallery/jis%20eng%20kalyani%203.jpg",
+    "index": 2,
+    "path": "/images/jis-college-campus-2.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "id": "narula",
+    "url": "https://www.nit.ac.in/assets/images/events/gallery/1.jpg",
+    "index": 1,
+    "path": "/images/narula-campus-1.webp",
+    "width": 400,
+    "height": 400
+  },
+  {
+    "id": "narula",
+    "url": "https://www.nit.ac.in/assets/images/events/gallery/2.jpg",
+    "index": 2,
+    "path": "/images/narula-campus-2.webp",
+    "width": 400,
+    "height": 400
+  },
+  {
+    "id": "gnit",
+    "url": "https://gnit.ac.in/wp-content/uploads/2021/06/EE-Lab-5.jpg",
+    "index": 1,
+    "path": "/images/gnit-campus-1.webp",
+    "width": 640,
+    "height": 442
+  },
+  {
+    "id": "gnit",
+    "url": "https://gnit.ac.in/wp-content/uploads/2025/04/GNIT-768x576.jpeg",
+    "index": 2,
+    "path": "/images/gnit-campus-2.webp",
+    "width": 768,
+    "height": 576
+  },
+  {
+    "id": "surtech",
+    "url": "https://www.surtech.edu.in/images/gallery/new-photo/campus/1.jpg",
+    "index": 1,
+    "path": "/images/surtech-campus-1.webp",
+    "width": 2048,
+    "height": 1365
+  },
+  {
+    "id": "surtech",
+    "url": "https://www.surtech.edu.in/images/gallery/new-photo/campus/2.jpg",
+    "index": 2,
+    "path": "/images/surtech-campus-2.webp",
+    "width": 2048,
+    "height": 1365
+  },
+  {
+    "id": "gkcem",
+    "url": "https://www.gkcem.ac.in/wp-content/uploads/2026/03/College-Pic.jpeg",
+    "index": 1,
+    "path": "/images/gkcem-campus-1.webp",
+    "width": 1500,
+    "height": 554
+  },
+  {
+    "id": "aec",
+    "url": "http://www.aecwb.edu.in/assets/images/about/about1.jpg",
+    "index": 1,
+    "path": "/images/aec-campus-1.webp",
+    "width": 255,
+    "height": 320
+  },
+  {
+    "id": "aec",
+    "url": "http://www.aecwb.edu.in/assets/images/about/about2.jpg",
+    "index": 2,
+    "path": "/images/aec-campus-2.webp",
+    "width": 255,
+    "height": 200
+  },
+  {
+    "id": "abacus",
+    "url": "https://www.abacusinstitute.org/images/slider/slide1.jpg",
+    "index": 1,
+    "error": "fetch failed"
+  },
+  {
+    "id": "abacus",
+    "url": "https://www.abacusinstitute.org/images/slider/slide5.jpg",
+    "index": 2,
+    "error": "fetch failed"
+  },
+  {
+    "id": "gmit",
+    "url": "https://gmitkolkata.edu.in/images/slider/slider-1.JPG",
+    "index": 1,
+    "path": "/images/gmit-campus-1.webp",
+    "width": 1920,
+    "height": 1078
+  },
+  {
+    "id": "gmit",
+    "url": "https://gmitkolkata.edu.in/images/slider/slider-2.JPG",
+    "index": 2,
+    "path": "/images/gmit-campus-2.webp",
+    "width": 1920,
+    "height": 1078
+  },
+  {
+    "id": "gnipst",
+    "url": "https://www.gnipst.ac.in/pharmacy/assets/images/campus-life/green-campus.jpg",
+    "index": 1,
+    "path": "/images/gnipst-campus-1.webp",
+    "width": 800,
+    "height": 533
+  },
+  {
+    "id": "gnipst",
+    "url": "https://www.gnipst.ac.in/pharmacy/assets/images/campus-life/library.jpg",
+    "index": 2,
+    "path": "/images/gnipst-campus-2.webp",
+    "width": 800,
+    "height": 533
+  },
+  {
+    "id": "gnihm",
+    "url": "https://www.gnihm.ac.in/images/gallery/campus/GNIHM-building-1.jpg",
+    "index": 1,
+    "path": "/images/gnihm-campus-1.webp",
+    "width": 832,
+    "height": 318
+  },
+  {
+    "id": "gnihm",
+    "url": "https://www.gnihm.ac.in/images/gallery/campus/campus-2.jpg",
+    "index": 2,
+    "path": "/images/gnihm-campus-2.webp",
+    "width": 960,
+    "height": 637
+  },
+  {
+    "id": "flemming",
+    "url": "https://flemmingcollegeofpharmacy.org/images/gallery/1.jpg",
+    "index": 1,
+    "error": "The operation was aborted due to timeout"
+  },
+  {
+    "id": "flemming",
+    "url": "https://flemmingcollegeofpharmacy.org/images/gallery/2.jpg",
+    "index": 2,
+    "error": "The operation was aborted due to timeout"
+  }
+]

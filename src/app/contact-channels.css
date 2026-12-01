@@ -1,0 +1,228 @@
+.site-contact-bar {
+  background: var(--ink);
+  color: #f6f3ee;
+}
+
+.site-contact-bar-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 1rem;
+  min-height: 44px;
+  padding-block: 0.35rem;
+}
+
+.site-contact-bar-socials {
+  grid-column: 2;
+}
+
+.site-contact-announcement {
+  display: none;
+  color: #d4cfc5;
+  text-align: center;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.site-contact-list,
+.site-socials {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.site-contact-list {
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.site-contact-bar .site-contact-list {
+  flex-direction: row;
+  gap: 0.25rem 1rem;
+}
+
+.contact-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 24px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.contact-entry svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.contact-entry-label {
+  display: block;
+  font-size: 0.78rem;
+}
+
+a.contact-entry:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-socials {
+  gap: 0.45rem;
+}
+
+.site-contact-bar .site-socials {
+  justify-content: flex-end;
+}
+
+.site-socials a,
+.site-social-placeholder {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 700;
+  background: #efece7;
+  color: var(--ink);
+}
+
+.site-social-placeholder {
+  color: #d7e6da;
+  background: #ffffff1c;
+}
+
+.page-contact-channels .site-social-placeholder {
+  color: var(--ink);
+  background: #e9efe7;
+}
+
+.site-footer .site-social-status {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+}
+
+.site-socials svg {
+  width: 17px;
+  height: 17px;
+}
+
+.site-contact-bar .site-socials a,
+.site-footer .site-socials a {
+  background: #ffffff1c;
+  color: #f6f4ef;
+}
+
+.site-socials a:hover,
+.site-socials a:focus-visible {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.site-footer {
+  background: #0b1a30;
+  color: #f2efe9;
+}
+
+.site-footer .footer-main,
+.site-footer .footer-bottom {
+  border-color: #ffffff28;
+}
+
+.site-footer .footer-main p,
+.site-footer .footer-bottom,
+.site-footer .disclaimer {
+  color: #d2ccc1;
+}
+
+.site-footer .footer-label {
+  color: #f6f3ee;
+  margin: 0 0 0.85rem;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.09em;
+}
+
+.site-footer-contact,
+.site-contact-bar-inner > div {
+  min-width: 0;
+}
+
+.site-footer-contact .contact-entry svg {
+  color: var(--lime);
+}
+
+.site-footer-contact .site-socials,
+.page-contact-channels .site-socials {
+  margin-top: 1rem;
+}
+
+.sticky-whatsapp {
+  position: fixed;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #127a42;
+  color: #fff;
+  box-shadow: 0 5px 20px #09152652;
+}
+
+.sticky-whatsapp:hover,
+.sticky-whatsapp:focus-visible {
+  background: #0d6435;
+  color: #fff;
+}
+
+.sticky-whatsapp svg {
+  width: 29px;
+  height: 29px;
+}
+
+.site-footer:has(+ .sticky-whatsapp) .footer-bottom {
+  padding-inline-end: 4rem;
+}
+
+@media (min-width: 1200px) {
+  .site-contact-bar-inner:has(.site-contact-announcement) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+  .site-contact-announcement {
+    display: block;
+  }
+  .site-contact-bar-inner:has(.site-contact-announcement)
+    .site-contact-bar-socials {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-contact-bar-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+  .site-contact-bar-socials {
+    grid-column: 1;
+  }
+  .site-contact-bar-socials:empty {
+    display: none;
+  }
+  .site-contact-bar .contact-entry {
+    font-size: 0.8rem;
+  }
+  .site-footer-contact {
+    grid-column: 1 / -1;
+  }
+  .sticky-whatsapp {
+    width: 48px;
+    height: 48px;
+  }
+  .sticky-whatsapp svg {
+    width: 25px;
+    height: 25px;
+  }
+}

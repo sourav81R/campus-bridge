@@ -1,0 +1,556 @@
+{
+  "jis-college": {
+    "overview": "JIS College of Engineering is based in Kalyani and offers undergraduate and postgraduate engineering, business administration, and computer applications. Its programme directory also includes engineering diplomas. Confirm the current admission route and awarding authority for the programme you choose.",
+    "streams": [
+      {
+        "name": "B.Tech",
+        "substreams": [
+          "Agricultural Engineering",
+          "Biomedical Engineering",
+          "Civil Engineering",
+          "Computer Science and Engineering",
+          "Computer Science and Engineering - Artificial Intelligence and Machine Learning",
+          "Computer Science and Technology",
+          "Electronics and Communication Engineering",
+          "Electrical Engineering",
+          "Information Technology",
+          "Mechanical Engineering"
+        ]
+      },
+      {
+        "name": "M.Tech",
+        "substreams": [
+          "Computer Science and Engineering",
+          "VLSI and Embedded Systems",
+          "Electrical Devices and Power System",
+          "Mechanical Engineering"
+        ]
+      },
+      {
+        "name": "Business Administration",
+        "substreams": [
+          "BBA",
+          "BBA - Digital Marketing",
+          "BBA - Hospital Management",
+          "MBA"
+        ]
+      },
+      {
+        "name": "Computer Applications",
+        "substreams": [
+          "BCA",
+          "BCA - Artificial Intelligence and Machine Learning",
+          "MCA"
+        ]
+      },
+      {
+        "name": "Diploma",
+        "substreams": [
+          "Electrical Engineering",
+          "Mechanical Engineering"
+        ]
+      }
+    ],
+    "sourceUrls": [
+      "https://www.jiscollege.ac.in/program-offered.php",
+      "https://www.jiscollege.ac.in/jisce-lp/"
+    ],
+    "imageUrls": [
+      "https://www.jiscollege.ac.in/assets/images/about-college.jpg",
+      "https://www.jisgroup.org/images/gallery/jis%20eng%20kalyani%203.jpg"
+    ]
+  },
+  "narula": {
+    "overview": "Narula Institute of Technology in Agarpara offers engineering programmes spanning computing, electronics, electrical, mechanical, and civil disciplines. Its academic portfolio also includes postgraduate engineering, computer applications, business administration, and diploma study. Consult the college for the current programme-specific intake and eligibility.",
+    "streams": [
+      {
+        "name": "B.Tech",
+        "substreams": [
+          "Computer Science and Engineering",
+          "Electronics and Communication Engineering",
+          "Information Technology",
+          "Electrical Engineering",
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electronics and Computer Science",
+          "Computer Science and Technology",
+          "Computer Science and Engineering - Artificial Intelligence and Machine Learning",
+          "Computer Science and Business Systems",
+          "Computer Science and Engineering - Data Science"
+        ]
+      },
+      {
+        "name": "M.Tech",
+        "substreams": [
+          "Computer Science and Engineering",
+          "Electronics and Communication Engineering",
+          "Electrical Engineering - Power Systems",
+          "Civil Engineering - Structural Engineering",
+          "Civil Engineering - Geotechnical Engineering"
+        ]
+      },
+      {
+        "name": "Computer Applications",
+        "substreams": [
+          "BCA",
+          "MCA"
+        ]
+      },
+      {
+        "name": "Business Administration",
+        "substreams": [
+          "BBA",
+          "BBA - Hospital Management"
+        ]
+      },
+      {
+        "name": "Diploma",
+        "substreams": [
+          "Electronics and Communication Engineering",
+          "Civil Engineering",
+          "Electrical Engineering",
+          "Mechanical Engineering"
+        ]
+      }
+    ],
+    "sourceUrls": [
+      "https://www.nit.ac.in/engineering-courses.php",
+      "https://www.nit.ac.in/courses-offered.php",
+      "https://www.nit.ac.in/business-administration.php"
+    ],
+    "imageUrls": [
+      "https://www.nit.ac.in/assets/images/events/gallery/1.jpg",
+      "https://www.nit.ac.in/assets/images/events/gallery/2.jpg"
+    ]
+  },
+  "gnit": {
+    "overview": "Guru Nanak Institute of Technology is located in Panihati, Sodepur. Its programme portfolio combines engineering with food technology, computer applications, and management. Engineering students can explore general computing and specialist AI, machine-learning, and cybersecurity pathways, alongside electronics, electrical engineering, and information technology.",
+    "streams": [
+      {
+        "name": "B.Tech",
+        "substreams": [
+          "Computer Science and Engineering",
+          "Computer Science and Engineering - Artificial Intelligence and Machine Learning",
+          "Computer Science and Engineering - Cyber Security",
+          "Electronics and Communication Engineering",
+          "Information Technology",
+          "Electrical Engineering",
+          "Food Technology",
+          "Electronics and Computer Science"
+        ]
+      },
+      {
+        "name": "M.Tech",
+        "substreams": [
+          "Computer Science and Engineering",
+          "Food Technology",
+          "Electronics and Communication Engineering"
+        ]
+      },
+      {
+        "name": "Computer Applications",
+        "substreams": [
+          "BCA",
+          "MCA"
+        ]
+      },
+      {
+        "name": "Business Administration",
+        "substreams": [
+          "BBA",
+          "BBA - Hospital Management"
+        ]
+      },
+      {
+        "name": "B.Sc",
+        "substreams": [
+          "Data Science",
+          "Cyber Security"
+        ]
+      },
+      {
+        "name": "Diploma",
+        "substreams": [
+          "Electronics and Telecommunication Engineering",
+          "Electrical Engineering"
+        ]
+      }
+    ],
+    "sourceUrls": [
+      "https://gnit.ac.in/",
+      "https://gnit.ac.in/html-sitemap",
+      "https://gnit.ac.in/admission-2026/"
+    ],
+    "imageUrls": [
+      "https://gnit.ac.in/wp-content/uploads/2021/06/EE-Lab-5.jpg",
+      "https://gnit.ac.in/wp-content/uploads/2025/04/GNIT-768x576.jpeg"
+    ]
+  },
+  "surtech": {
+    "overview": "Dr. Sudhir Chandra Sur Institute of Technology and Sports Complex is a JIS Group institution in Dum Dum. Its published course list includes automobile engineering alongside computing and core engineering branches, postgraduate engineering, BBA, BCA, and diploma programmes. Programme approvals and eligibility should be checked for the current admission session.",
+    "streams": [
+      {
+        "name": "B.Tech",
+        "substreams": [
+          "Computer Science and Engineering",
+          "Electronics and Communication Engineering",
+          "Electrical Engineering",
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Automobile Engineering",
+          "Computer Science and Engineering - Artificial Intelligence and Machine Learning",
+          "Computer Science and Engineering - Data Science",
+          "Computer Science and Engineering - Cyber Security",
+          "Electronics and Computer Science"
+        ]
+      },
+      {
+        "name": "M.Tech",
+        "substreams": [
+          "Electronics and Communication Engineering",
+          "Mechanical Engineering",
+          "Structural Engineering"
+        ]
+      },
+      {
+        "name": "Business Administration",
+        "substreams": [
+          "BBA"
+        ]
+      },
+      {
+        "name": "Computer Applications",
+        "substreams": [
+          "BCA"
+        ]
+      },
+      {
+        "name": "Diploma",
+        "substreams": [
+          "Civil Engineering",
+          "Automobile Engineering"
+        ]
+      }
+    ],
+    "sourceUrls": [
+      "https://www.surtech.edu.in/courses-offered.php"
+    ],
+    "imageUrls": [
+      "https://www.surtech.edu.in/images/gallery/new-photo/campus/1.jpg",
+      "https://www.surtech.edu.in/images/gallery/new-photo/campus/2.jpg"
+    ]
+  },
+  "gkcem": {
+    "overview": "Greater Kolkata College of Engineering and Management is based in Baruipur. The institution lists five B.Tech branches, alongside BBA, BCA, and engineering diplomas. Its website identifies the B.Tech programmes as MAKAUT affiliated and the diploma programmes as affiliated to WBSCTVESD.",
+    "streams": [
+      {
+        "name": "B.Tech",
+        "substreams": [
+          "Computer Science and Engineering",
+          "Electronics and Communication Engineering",
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Civil Engineering"
+        ]
+      },
+      {
+        "name": "Business Administration",
+        "substreams": [
+          "BBA"
+        ]
+      },
+      {
+        "name": "Computer Applications",
+        "substreams": [
+          "BCA"
+        ]
+      },
+      {
+        "name": "Diploma",
+        "substreams": [
+          "Electrical Engineering",
+          "Electronics and Communication Engineering",
+          "Computer Science and Engineering",
+          "Mechanical Engineering",
+          "Civil Engineering"
+        ]
+      }
+    ],
+    "sourceUrls": [
+      "https://www.gkcem.ac.in/",
+      "https://www.gkcem.ac.in/courses/"
+    ],
+    "imageUrls": [
+      "https://www.gkcem.ac.in/wp-content/uploads/2026/03/College-Pic.jpeg"
+    ]
+  },
+  "aec": {
+    "overview": "Asansol Engineering College is a self-financing institution established in 1998 in Asansol. Its course directory covers core engineering, computing specialisations, postgraduate technology, computer applications, management, and diploma programmes. Check current intake, affiliations, and eligibility directly with the college.",
+    "streams": [
+      {
+        "name": "B.Tech",
+        "substreams": [
+          "Computer Science and Engineering",
+          "Electronics and Communication Engineering",
+          "Information Technology",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Computer Science and Business Systems",
+          "Computer Science and Engineering - Artificial Intelligence and Machine Learning",
+          "Computer Science and Engineering - Internet of Things and Cyber Security including Blockchain Technology",
+          "Civil Engineering",
+          "Computer Science and Engineering - Data Science"
+        ]
+      },
+      {
+        "name": "M.Tech",
+        "substreams": [
+          "Electronics and Communication Engineering",
+          "Electrical Engineering",
+          "Computer Science and Engineering"
+        ]
+      },
+      {
+        "name": "Computer Applications",
+        "substreams": [
+          "BCA",
+          "MCA"
+        ]
+      },
+      {
+        "name": "Business Administration",
+        "substreams": [
+          "BBA"
+        ]
+      },
+      {
+        "name": "Diploma",
+        "substreams": [
+          "Civil Engineering",
+          "Electrical Engineering",
+          "Computer Science and Engineering",
+          "Electronics and Communication Engineering",
+          "Mechanical Engineering"
+        ]
+      }
+    ],
+    "sourceUrls": [
+      "https://www.aecwb.edu.in/courses.php"
+    ],
+    "imageUrls": [
+      "http://www.aecwb.edu.in/assets/images/about/about1.jpg",
+      "http://www.aecwb.edu.in/assets/images/about/about2.jpg"
+    ],
+    "notes": "The official HTTPS host had an expired TLS certificate. These public campus photographs were retrieved over HTTP and are served from bundled local assets; no live mixed-content requests are made."
+  },
+  "abacus": {
+    "overview": "Abacus Institute of Engineering and Management in Mogra, Hooghly, offers five undergraduate engineering branches. Its published admissions catalogue also lists engineering diplomas, business administration, and computer applications. Confirm programme-level eligibility and the relevant awarding body before applying.",
+    "streams": [
+      {
+        "name": "B.Tech",
+        "substreams": [
+          "Computer Science and Engineering",
+          "Electronics and Communication Engineering",
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Civil Engineering"
+        ]
+      },
+      {
+        "name": "Diploma",
+        "substreams": [
+          "Computer Science and Technology",
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Civil Engineering"
+        ]
+      },
+      {
+        "name": "Business Administration",
+        "substreams": [
+          "BBA"
+        ]
+      },
+      {
+        "name": "Computer Applications",
+        "substreams": [
+          "BCA"
+        ]
+      }
+    ],
+    "sourceUrls": [
+      "https://www.abacusinstitute.org/courses.php",
+      "https://www.abacusinstitute.org/admission-procedures.php"
+    ],
+    "imageUrls": [
+      "https://www.abacusinstitute.org/images/slider/slide1.jpg",
+      "https://www.abacusinstitute.org/images/slider/slide5.jpg"
+    ]
+  },
+  "gmit": {
+    "overview": "Gargi Memorial Institute of Technology is based in Baruipur. Its current academic catalogue lists computing and AI, electronics and electrical engineering, mechanical engineering, civil engineering, and three diploma programmes. Programme availability and approvals should be confirmed with the college for the intended admission year.",
+    "streams": [
+      {
+        "name": "B.Tech",
+        "substreams": [
+          "Computer Science and Engineering",
+          "Computer Science and Business Systems",
+          "Artificial Intelligence and Machine Learning",
+          "Electronics and Communication Engineering",
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Civil Engineering"
+        ]
+      },
+      {
+        "name": "Diploma",
+        "substreams": [
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Civil Engineering"
+        ]
+      }
+    ],
+    "sourceUrls": [
+      "https://gmitkolkata.edu.in/academics.php"
+    ],
+    "imageUrls": [
+      "https://gmitkolkata.edu.in/images/slider/slider-1.JPG",
+      "https://gmitkolkata.edu.in/images/slider/slider-2.JPG"
+    ],
+    "notes": "The JIS 2026 group brochure names additional BBA/BCA/MCA/B.Sc and diploma offerings not present in the current GMIT academic catalogue. Those additions are intentionally not treated as confirmed here."
+  },
+  "gnipst": {
+    "overview": "Guru Nanak Institute of Pharmaceutical Science and Technology in Sodepur offers pharmacy and life-science programmes. Its portfolio includes undergraduate pharmacy, seven postgraduate pharmacy specialisations, diploma pharmacy, and undergraduate and postgraduate life sciences. D.Pharm follows a different regulatory affiliation from the MAKAUT degree programmes.",
+    "streams": [
+      {
+        "name": "Pharmacy - Undergraduate",
+        "substreams": [
+          "B.Pharm",
+          "B.Pharm - Lateral Entry"
+        ]
+      },
+      {
+        "name": "M.Pharm",
+        "substreams": [
+          "Pharmaceutics",
+          "Pharmacology",
+          "Pharmaceutical Chemistry",
+          "Pharmaceutical Quality Assurance",
+          "Regulatory Affairs",
+          "Pharmaceutical Biotechnology",
+          "Pharmacognosy"
+        ]
+      },
+      {
+        "name": "B.Sc",
+        "substreams": [
+          "Microbiology",
+          "Biotechnology",
+          "Genetics",
+          "Medical Laboratory Technology"
+        ]
+      },
+      {
+        "name": "M.Sc",
+        "substreams": [
+          "Biotechnology",
+          "Microbiology",
+          "Genetics",
+          "Medical Laboratory Technology"
+        ]
+      },
+      {
+        "name": "Business Administration",
+        "substreams": [
+          "BBA - Hospital Management"
+        ]
+      },
+      {
+        "name": "Diploma",
+        "substreams": [
+          "D.Pharm"
+        ]
+      }
+    ],
+    "sourceUrls": [
+      "https://www.gnipst.ac.in/pharmacy/fee-structure.php",
+      "https://www.gnipst.ac.in/life-science/fee-structure.php"
+    ],
+    "imageUrls": [
+      "https://www.gnipst.ac.in/pharmacy/assets/images/campus-life/green-campus.jpg",
+      "https://www.gnipst.ac.in/pharmacy/assets/images/campus-life/library.jpg"
+    ]
+  },
+  "gnihm": {
+    "overview": "Guru Nanak Institute of Hotel Management in Sodepur focuses on hospitality, culinary arts, tourism, and related professional study. Its published portfolio includes undergraduate and postgraduate degrees, diplomas, and certificates. The institution works with multiple awarding bodies; confirm the specific university or council for each course instead of assuming every programme is MAKAUT affiliated.",
+    "streams": [
+      {
+        "name": "Hospitality and Tourism - Undergraduate",
+        "substreams": [
+          "Bachelor of Hotel Management and Catering Technology",
+          "BA - International Hospitality and Tourism Management",
+          "B.Sc - Hospitality and Hotel Administration",
+          "BA - International Culinary Arts",
+          "BBA - Aviation Management"
+        ]
+      },
+      {
+        "name": "Hospitality - Postgraduate",
+        "substreams": [
+          "MBA - Hospitality and Hotel Administration"
+        ]
+      },
+      {
+        "name": "Diploma",
+        "substreams": [
+          "Hotel and Hospitality Operations",
+          "Cruise Line Operations",
+          "Aviation Hospitality",
+          "Food Production"
+        ]
+      },
+      {
+        "name": "Certificate",
+        "substreams": [
+          "Food Production Operations",
+          "Food and Beverage Operations"
+        ]
+      }
+    ],
+    "sourceUrls": [
+      "https://www.gnihm.ac.in/"
+    ],
+    "imageUrls": [
+      "https://www.gnihm.ac.in/images/gallery/campus/GNIHM-building-1.jpg",
+      "https://www.gnihm.ac.in/images/gallery/campus/campus-2.jpg"
+    ]
+  },
+  "flemming": {
+    "overview": "Flemming College of Pharmacy was established in 2020 in Baruipur. It offers B.Pharm, B.Pharm lateral entry, and D.Pharm. The B.Pharm degree is affiliated to MAKAUT, while the diploma is affiliated to the West Bengal State Council of Technical and Vocational Education and Skill Development. Both are regulated by the Pharmacy Council of India.",
+    "streams": [
+      {
+        "name": "Pharmacy - Undergraduate",
+        "substreams": [
+          "B.Pharm",
+          "B.Pharm - Lateral Entry"
+        ]
+      },
+      {
+        "name": "Pharmacy - Diploma",
+        "substreams": [
+          "D.Pharm"
+        ]
+      }
+    ],
+    "sourceUrls": [
+      "https://www.flemmingcollegeofpharmacy.org/course-offered.php",
+      "https://www.flemmingcollegeofpharmacy.org/about.php",
+      "https://flemmingcollegeofpharmacy.org/pdf/pci-2026-2027.pdf"
+    ],
+    "imageUrls": [
+      "https://flemmingcollegeofpharmacy.org/images/gallery/1.jpg",
+      "https://flemmingcollegeofpharmacy.org/images/gallery/2.jpg"
+    ]
+  }
+}
