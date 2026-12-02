@@ -9,7 +9,13 @@ import { EditableLayout } from "./editable-layout";
 import { pageSections } from "@/lib/page-builder";
 import { BrandLogo } from "./brand-logo";
 import { programmeEnquiry } from "@/lib/programme-enquiry";
-import { Affordability, Faq, StatsBand, StudyAreas } from "./home-sections";
+import {
+  Affordability,
+  Faq,
+  StatsBand,
+  StudyAreas,
+  TrustStrip,
+} from "./home-sections";
 import { ShortlistBar, ShortlistLink, ShortlistToggle } from "./shortlist";
 import {
   AboutCoverage,
@@ -328,14 +334,16 @@ export function PublicSite({
               </form>
             )}
             {areaChips.length > 0 && (
-              <p className="hero-chips">
+              <div className="hero-chips">
                 {c.hero.popularLabel && <span>{c.hero.popularLabel}</span>}
-                {areaChips.map((area) => (
-                  <Link key={area} href={`/colleges?category=${area}`}>
-                    {area}
-                  </Link>
-                ))}
-              </p>
+                <div className="hero-chip-links">
+                  {areaChips.map((area) => (
+                    <Link key={area} href={`/colleges?category=${area}`}>
+                      {area}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             )}
             <div className="hero-actions">
               {c.hero.primaryLabel && c.hero.primaryHref && (
@@ -345,7 +353,7 @@ export function PublicSite({
                 </Link>
               )}
               {c.hero.secondaryLabel && c.hero.secondaryHref && (
-                <Link className="text-link" href={c.hero.secondaryHref}>
+                <Link className="button button-lime" href={c.hero.secondaryHref}>
                   {c.hero.secondaryLabel}
                 </Link>
               )}
@@ -410,29 +418,7 @@ export function PublicSite({
           )}
         </section>
       ),
-      trust: (
-        <div className="trust-strip">
-          <div className="container trust-inner">
-            <p>
-              {c.labels.trustTitle}
-              <br />
-              <strong>{c.labels.trustAccent}</strong>
-            </p>
-            <span>
-              <Building2 />
-              {c.labels.trustInstitutions}
-            </span>
-            <span>
-              <BookOpen />
-              {c.labels.trustPathways}
-            </span>
-            <span>
-              <HeartHandshake />
-              {c.labels.trustGuidance}
-            </span>
-          </div>
-        </div>
-      ),
+      trust: <TrustStrip labels={c.labels} />,
       stats: <StatsBand c={c} />,
       areas: <StudyAreas c={c} />,
       affordability: <Affordability c={c} />,
@@ -674,7 +660,7 @@ export function PublicSite({
               <BrandLogo
                 src={c.brandLogo}
                 name={c.brand}
-                sizes="(max-width: 760px) 72px, 92px"
+                sizes="(max-width: 760px) 64px, 76px"
               />
             </Link>
           )}
@@ -739,29 +725,23 @@ export function PublicSite({
                   <BrandLogo
                     src={c.brandLogo}
                     name={c.brand}
-                    sizes="(max-width: 760px) 72px, 84px"
+                    sizes="(max-width: 760px) 90px, 104px"
                   />
                 </Link>
               )}
               <p>{c.footer.description}</p>
             </div>
-            {(visibility.footerNavigation || c.ui.adminLabel) && (
+            {visibility.footerNavigation && (
               <nav className="footer-useful" aria-label="Useful links">
                 <h2 className="footer-label">Useful Links</h2>
                 <ul className="footer-links">
-                  {visibility.footerNavigation &&
-                    links
-                      .filter((link) => link.label)
-                      .map(({ key, href, label }) => (
-                        <li key={key}>
-                          <Link href={href}>{label}</Link>
-                        </li>
-                      ))}
-                  {c.ui.adminLabel && (
-                    <li>
-                      <Link href="/admin">{c.ui.adminLabel}</Link>
-                    </li>
-                  )}
+                  {links
+                    .filter((link) => link.label)
+                    .map(({ key, href, label }) => (
+                      <li key={key}>
+                        <Link href={href}>{label}</Link>
+                      </li>
+                    ))}
                 </ul>
               </nav>
             )}

@@ -42,10 +42,11 @@ test("unconfigured public contact areas show labelled placeholders, without exte
   const bar = renderToStaticMarkup(
     createElement(TopContactBar, { content: seedContent }),
   );
-  assert.match(
-    bar,
-    /Phone not listed.*Email not listed.*Social profiles coming soon/,
+  const footer = renderToStaticMarkup(
+    createElement(ContactDetails, { content: seedContent, footer: true }),
   );
+  assert.match(bar, /Phone not listed.*Email not listed/);
+  assert.doesNotMatch(bar + footer, /Social profiles coming soon/);
   assert.match(bar, /Facebook.*Instagram.*YouTube.*LinkedIn/);
   assert.doesNotMatch(bar, /href="https:\/\//);
   const hidden = {

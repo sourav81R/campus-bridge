@@ -5,7 +5,7 @@
 
 .site-contact-bar-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   gap: 0.5rem 1rem;
   min-height: 44px;
@@ -19,7 +19,7 @@
 .site-contact-announcement {
   display: none;
   color: #d4cfc5;
-  text-align: center;
+  text-align: end;
   margin: 0;
   font-size: 0.75rem;
 }
@@ -73,7 +73,7 @@ a.contact-entry:hover {
 }
 
 .site-contact-bar .site-socials {
-  justify-content: flex-end;
+  justify-content: center;
 }
 
 .site-socials a,
@@ -98,11 +98,6 @@ a.contact-entry:hover {
   background: #e9efe7;
 }
 
-.site-footer .site-social-status {
-  margin: 0.5rem 0 0;
-  font-size: 0.82rem;
-}
-
 .site-socials svg {
   width: 17px;
   height: 17px;
@@ -114,10 +109,23 @@ a.contact-entry:hover {
   color: #f6f4ef;
 }
 
-.site-socials a:hover,
+:is(.site-socials a, .site-social-placeholder):hover,
 .site-socials a:focus-visible {
   background: var(--lime);
   color: var(--ink);
+  box-shadow: 0 4px 12px rgb(212 176 106 / 0.28);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-socials a,
+  .site-social-placeholder {
+    transition: background-color 180ms, color 180ms, box-shadow 180ms, transform 180ms;
+  }
+
+  :is(.site-socials a, .site-social-placeholder):hover,
+  .site-socials a:focus-visible {
+    transform: translateY(-2px);
+  }
 }
 
 .site-footer {
@@ -188,19 +196,12 @@ a.contact-entry:hover {
 }
 
 @media (min-width: 1200px) {
-  .site-contact-bar-inner:has(.site-contact-announcement) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
-  }
   .site-contact-announcement {
     display: block;
   }
-  .site-contact-bar-inner:has(.site-contact-announcement)
-    .site-contact-bar-socials {
-    grid-column: 3;
-  }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
   .site-contact-bar-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
@@ -211,6 +212,9 @@ a.contact-entry:hover {
   .site-contact-bar-socials:empty {
     display: none;
   }
+}
+
+@media (max-width: 600px) {
   .site-contact-bar .contact-entry {
     font-size: 0.8rem;
   }

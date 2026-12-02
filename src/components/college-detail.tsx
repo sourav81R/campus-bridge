@@ -107,7 +107,10 @@ export function CollegeDetail({
                 {c.category}
               </span>
             </div>
-            <Link href="/colleges" className="back-to-colleges">
+            <Link
+              href="/colleges"
+              className="button button-lime back-to-colleges"
+            >
               <span className="back-to-colleges-icon" aria-hidden="true">
                 <ArrowLeft size={16} />
               </span>

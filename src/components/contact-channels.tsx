@@ -66,17 +66,10 @@ function SocialLinks({ channels }: { channels: ContactChannels }) {
   if (!channels.socials.length) {
     if (!channels.showUnconfigured) return null;
     return (
-      <ul
-        className="site-socials site-socials-pending"
-        aria-label={channels.socialsPending}
-        title={channels.socialsPending}
-      >
+      <ul className="site-socials" aria-label={channels.socialLabel}>
         {placeholderPlatforms.map((platform) => (
           <li key={platform}>
-            <span
-              className="site-social-placeholder"
-              title={`${platform} · ${channels.socialsPending}`}
-            >
+            <span className="site-social-placeholder" title={platform}>
               <SocialIcon platform={platform} />
               <span className="sr-only">{platform}</span>
             </span>
@@ -194,12 +187,12 @@ export function TopContactBar({ content }: { content: SiteContent }) {
         <div>
           <ContactList entries={primary} pending={channels} />
         </div>
-        {announcement && (
-          <p className="site-contact-announcement">{announcement}</p>
-        )}
         <div className="site-contact-bar-socials">
           <SocialLinks channels={channels} />
         </div>
+        {announcement && (
+          <p className="site-contact-announcement">{announcement}</p>
+        )}
       </div>
     </div>
   );
@@ -230,9 +223,6 @@ export function ContactDetails({
       )}
       <ContactList entries={entries} pending={channels} />
       <SocialLinks channels={channels} />
-      {footer && channels.showUnconfigured && !channels.socials.length && (
-        <p className="site-social-status">{channels.socialsPending}</p>
-      )}
     </div>
   );
 }

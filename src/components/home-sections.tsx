@@ -10,6 +10,8 @@ import {
 import {
   ArrowUpRight,
   BadgeIndianRupee,
+  BookOpen,
+  Building2,
   Calculator,
   ChevronDown,
   CircleCheck,
@@ -17,6 +19,7 @@ import {
   Cpu,
   ConciergeBell,
   GraduationCap,
+  HeartHandshake,
 } from "lucide-react";
 import type { SiteContent } from "@/lib/schema";
 
@@ -28,6 +31,41 @@ const inr = (value: number) =>
     currency: "INR",
     maximumFractionDigits: 0,
   }).format(value);
+
+export function TrustStrip({ labels }: { labels: SiteContent["labels"] }) {
+  const items = (
+    <>
+      <p>
+        {labels.trustTitle}
+        <br />
+        <strong>{labels.trustAccent}</strong>
+      </p>
+      <span>
+        <Building2 aria-hidden="true" />
+        {labels.trustInstitutions}
+      </span>
+      <span>
+        <BookOpen aria-hidden="true" />
+        {labels.trustPathways}
+      </span>
+      <span>
+        <HeartHandshake aria-hidden="true" />
+        {labels.trustGuidance}
+      </span>
+    </>
+  );
+
+  return (
+    <div className="trust-strip">
+      <div className="trust-track">
+        <div className="container trust-inner">{items}</div>
+        <div className="container trust-inner trust-copy" aria-hidden="true">
+          {items}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Appear({
   children,

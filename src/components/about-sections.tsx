@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import {
-  ArrowRight,
   ArrowUpRight,
   BadgeIndianRupee,
   Check,
@@ -57,11 +56,11 @@ export function AboutHero({ c }: { c: SiteContent }) {
           {a.primaryLabel && a.primaryHref && (
             <Link className="button" href={a.primaryHref}>
               {a.primaryLabel}
-              <ArrowRight size={18} />
+              <Compass size={18} />
             </Link>
           )}
           {a.secondaryLabel && a.secondaryHref && (
-            <Link className="text-link" href={a.secondaryHref}>
+            <Link className="button button-lime" href={a.secondaryHref}>
               {a.secondaryLabel}
             </Link>
           )}

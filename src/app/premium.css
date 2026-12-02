@@ -91,8 +91,17 @@
   font-weight: 650;
   color: var(--muted);
 }
+.hero-chip-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1.5vw, 8px);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
 .hero-chips a {
-  padding: 6px 13px;
+  padding: 6px clamp(8px, 2vw, 13px);
+  white-space: nowrap;
   border-radius: 999px;
   font-weight: 650;
   color: var(--navy-800);
@@ -103,13 +112,39 @@
     background 0.2s,
     transform 0.2s;
 }
+@media (max-width: 400px) {
+  .hero-chip-links {
+    font-size: 0.78rem;
+  }
+}
 .hero-chips a:hover {
   transform: translateY(-1px);
   border-color: var(--gold-500);
   background: #fff;
 }
+:is(.hero, .about-hero) .hero-actions {
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: clamp(32px, 13vw, 80px);
+}
 .hero .hero-actions {
   margin-top: 26px;
+}
+:is(.hero, .about-hero) .hero-actions .button {
+  min-width: 0;
+  gap: clamp(6px, 1vw, 16px);
+  padding-inline: clamp(8px, 1.8vw, 26px);
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is(.hero, .about-hero) .hero-actions .button svg {
+  flex: none;
+}
+@media (max-width: 400px) {
+  :is(.hero, .about-hero) .hero-actions .button {
+    font-size: 0.8rem;
+  }
 }
 .hero-campuses {
   position: absolute;
@@ -520,41 +555,27 @@
 
 /* ---------- "Back to all colleges" (under the location line) ------------- */
 .back-to-colleges {
-  display: inline-flex;
-  align-items: center;
+  max-width: 100%;
   gap: 10px;
   margin-top: 18px;
-  padding: 5px 18px 5px 5px;
-  border-radius: 999px;
-  font-size: 0.88rem;
+  padding: 6px 20px 6px 6px;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: var(--navy-800);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  box-shadow: var(--shadow-xs);
-  transition:
-    border-color 0.2s,
-    box-shadow 0.3s var(--ease),
-    transform 0.3s var(--ease);
-}
-.back-to-colleges:hover {
-  color: var(--navy-900);
-  border-color: var(--gold-500);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-1px);
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .back-to-colleges-icon {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  color: var(--navy-950);
-  background: var(--gold-gradient);
-  transition: transform 0.3s var(--ease);
+  color: var(--gold-200);
+  background: var(--navy-900);
 }
-.back-to-colleges:hover .back-to-colleges-icon {
-  transform: translateX(-3px);
+.back-to-colleges:hover .back-to-colleges-icon svg {
+  transform: translateX(-2px);
 }
 
 /* ---------- Responsive ---------------------------------------------------- */

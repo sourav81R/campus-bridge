@@ -143,7 +143,6 @@ export function ContactChannelsEditor({
             [
               ["phonePending", "Missing phone label"],
               ["emailPending", "Missing email label"],
-              ["socialsPending", "Missing social profiles label"],
               ["whatsappPending", "WhatsApp fallback link label"],
             ] as const
           ).map(([key, label]) => (

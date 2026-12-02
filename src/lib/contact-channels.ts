@@ -28,7 +28,6 @@ export const contactChannelsSchema = z.object({
   showUnconfigured: z.boolean().default(true),
   phonePending: label.min(1).default("Phone not listed"),
   emailPending: label.min(1).default("Email not listed"),
-  socialsPending: label.min(1).default("Social profiles coming soon"),
   whatsappPending: label
     .min(1)
     .default("WhatsApp not listed. Contact admissions"),
