@@ -663,3 +663,518 @@
     transition: none;
   }
 }
+
+/* ---------- Home hero stage (full-width slideshow) -------------------------
+   Navy stage with the slide photo washed in at 28%, two drifting glow blobs
+   and a faint grid. Photos and slide text crossfade together (850 ms); the
+   visible photo zooms 1 -> 1.12 over 5.85 s; heading words glide in from the
+   left one by one (1.15 s each, 0.26 s apart). The active dot doubles as a
+   progress bar for the 5 s autoplay (INTERVAL in hero-slider.tsx). */
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--navy-900) 0%,
+    var(--navy-800) 52%,
+    var(--navy-950) 100%
+  );
+  touch-action: pan-y;
+}
+.hero-stage-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-stage-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 850ms cubic-bezier(0.45, 0, 0.55, 1);
+}
+.hero-stage-photo.is-active {
+  opacity: 0.28;
+  z-index: 1;
+}
+.hero-stage-photo.is-leaving {
+  opacity: 0.28;
+  z-index: 0;
+  transition: none;
+}
+.hero-stage-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.hero-stage:not(.is-reduced) .hero-stage-photo:is(.is-active, .is-leaving) img {
+  will-change: transform;
+  animation: hero-ken-burns 5.85s linear forwards;
+}
+.hero-stage:not(.is-playing) .hero-stage-photo.is-active img {
+  animation-play-state: paused;
+}
+/* Darken the edges so text stays readable over any photograph. */
+.hero-stage-wash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at center, transparent 30%, rgb(7 17 31 / 0.55) 100%),
+    linear-gradient(180deg, rgb(7 17 31 / 0.2), transparent 30%, rgb(7 17 31 / 0.45));
+}
+.hero-stage-glow {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: hero-blob 12s ease-in-out infinite;
+}
+.hero-stage-glow-a {
+  top: 40px;
+  left: -96px;
+  width: 384px;
+  height: 384px;
+  background: rgb(34 68 122 / 0.55);
+  filter: blur(100px);
+}
+.hero-stage-glow-b {
+  right: -64px;
+  bottom: 0;
+  width: 320px;
+  height: 320px;
+  background: rgb(212 176 106 / 0.24);
+  filter: blur(90px);
+  animation-delay: -4s;
+}
+.hero-stage-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image:
+    linear-gradient(#fff 1px, transparent 1px),
+    linear-gradient(90deg, #fff 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 85%);
+}
+
+.hero-stage-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(86vh, 860px);
+  padding-block: 88px 132px;
+  text-align: center;
+}
+.hero-stage-slides {
+  display: grid;
+  width: 100%;
+  max-width: 900px;
+}
+/* Slides share one grid cell (as tall as the tallest) and centre within it.
+   The outgoing text fades quickly and the incoming text follows, so the two
+   never sit on top of each other at half strength. */
+.hero-stage-slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 380ms ease-in;
+}
+.hero-stage-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 850ms cubic-bezier(0.45, 0, 0.55, 1) 200ms;
+}
+.hero-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 7px 16px;
+  border: 1px solid rgb(212 176 106 / 0.35);
+  border-radius: 999px;
+  background: rgb(212 176 106 / 0.1);
+  color: var(--gold-300);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.hero-stage-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  box-shadow: 0 0 0 0 rgb(212 176 106 / 0.6);
+  animation: hero-badge-pulse 2s ease-in-out infinite;
+}
+.hero-stage .hero-stage-title {
+  margin: 24px auto 0;
+  max-width: 900px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.4vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+/* College names are long, so their slides use a smaller heading. */
+.hero-stage .hero-stage-title.is-compact {
+  max-width: 860px;
+  font-size: clamp(2.1rem, 3.7vw, 3.3rem);
+  line-height: 1.1;
+}
+.hero-word {
+  display: inline-block;
+}
+.hero-word.is-accent {
+  padding-right: 0.08em;
+  font-style: italic;
+  font-weight: 400;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-stage:not(.is-reduced) .hero-stage-slide.is-active .hero-word {
+  animation: hero-word-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--w, 0) * 0.26s);
+}
+.hero-stage-description {
+  max-width: 640px;
+  margin: 22px auto 0;
+  color: rgb(255 255 255 / 0.74);
+  font-size: 1.08rem;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.hero-stage-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--gold-300);
+  font-weight: 650;
+  text-decoration: none;
+}
+.hero-stage-link svg {
+  transition: transform 0.25s var(--ease);
+}
+.hero-stage-link:hover {
+  color: var(--gold-200);
+}
+.hero-stage-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Fixed content under the slides: search, shortcuts, buttons, trust chips. */
+.hero-stage .hero-search {
+  width: 100%;
+  max-width: 600px;
+  margin: 34px auto 0;
+  border-color: rgb(255 255 255 / 0.35);
+  box-shadow: 0 18px 40px -16px rgb(7 17 31 / 0.7);
+}
+.hero-stage .hero-chips {
+  justify-content: center;
+}
+.hero-stage .hero-chips > span {
+  color: rgb(255 255 255 / 0.66);
+}
+.hero-stage .hero-chips a {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.hero-stage .hero-chips a:hover {
+  color: var(--navy-950);
+  background: var(--gold-300);
+  border-color: var(--gold-300);
+}
+.hero-stage .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+.hero-button-ghost {
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero-button-ghost:hover {
+  background: rgb(255 255 255 / 0.12);
+  border-color: var(--gold-300);
+  color: var(--gold-200);
+}
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+  animation: hero-trust-in 0.6s var(--ease) 0.9s both;
+}
+.hero-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgb(255 255 255 / 0.88);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.hero-trust li svg {
+  color: var(--gold-400);
+}
+.hero-trust strong {
+  color: var(--gold-300);
+}
+.hero-trust .hero-campus-faces img {
+  width: 24px;
+  height: 24px;
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+/* Dots, centred at the bottom, with a pause/play button. */
+.hero-stage-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  background: rgb(7 17 31 / 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transform: translateX(-50%);
+}
+.hero-stage-toggle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.hero-stage-toggle:hover {
+  background: rgb(255 255 255 / 0.28);
+}
+.hero-stage-dots {
+  display: flex;
+  align-items: center;
+}
+.hero-stage-dot {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.hero-stage-dot > span {
+  position: relative;
+  display: block;
+  width: 8px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.32);
+  transition:
+    width 300ms var(--ease),
+    background-color 300ms ease;
+}
+.hero-stage-dot:hover > span {
+  background: rgb(255 255 255 / 0.65);
+}
+.hero-stage-dot.is-active > span {
+  width: 32px;
+  background: rgb(255 255 255 / 0.22);
+}
+.hero-stage-dot > span > i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gold-gradient);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.hero-stage-dot.is-active > span > i {
+  transform: scaleX(1);
+}
+.hero-stage.is-playing .hero-stage-dot.is-active > span > i {
+  animation: hero-progress 5s linear forwards;
+}
+.hero-stage :is(.hero-stage-dot, .hero-stage-toggle, .hero-stage-link):focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+@keyframes hero-ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+@keyframes hero-word-in {
+  from {
+    opacity: 0;
+    transform: translateX(-1.2em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes hero-blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -40px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 25px) scale(0.95);
+  }
+}
+@keyframes hero-badge-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgb(212 176 106 / 0.55);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 5px rgb(212 176 106 / 0);
+  }
+}
+@keyframes hero-trust-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-stage-inner {
+    min-height: 0;
+    padding-block: 56px 104px;
+  }
+  .hero-stage .hero-stage-title {
+    margin-top: 20px;
+    font-size: clamp(2.1rem, 9.4vw, 2.9rem);
+  }
+  .hero-stage .hero-stage-title.is-compact {
+    font-size: clamp(1.7rem, 7.2vw, 2.25rem);
+  }
+  .hero-stage-badge {
+    padding: 6px 13px;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+  }
+  .hero-stage-description {
+    font-size: 0.98rem;
+  }
+  .hero-stage .hero-search {
+    margin-top: 26px;
+  }
+  .hero-stage .hero-actions {
+    margin-top: 24px;
+  }
+  .hero-stage .hero-actions .button {
+    flex: 1 1 200px;
+  }
+  .hero-trust {
+    margin-top: 32px;
+  }
+  .hero-stage-glow-a {
+    width: 260px;
+    height: 260px;
+  }
+  .hero-stage-glow-b {
+    width: 220px;
+    height: 220px;
+  }
+  .hero-stage-controls {
+    bottom: 22px;
+  }
+  .hero-stage-dot.is-active > span {
+    width: 24px;
+  }
+}
+/* Before hydration the JS reduced-motion check has not run yet. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage-photo img,
+  .hero-word,
+  .hero-stage-glow,
+  .hero-stage-badge-dot,
+  .hero-trust,
+  .hero-stage-dot > span > i {
+    animation: none !important;
+  }
+  .hero-stage-photo,
+  .hero-stage-slide {
+    transition-duration: 200ms;
+  }
+}

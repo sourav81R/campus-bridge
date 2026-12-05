@@ -207,6 +207,16 @@ const fieldMeta: Record<string, Meta> = {
     label: "Campus preview text",
     hint: "Shown on the hero photo after the number of colleges.",
   },
+  sliderLabel: {
+    label: "Hero slideshow · name for screen readers",
+    hint: "The hero photo rotates through the hero image and each college's cover photo.",
+  },
+  slideLabel: {
+    label: "Hero slideshow · dot label",
+    hint: "Read before the slide number, e.g. “Show photograph 2 of 6”.",
+  },
+  pauseLabel: { label: "Hero slideshow · pause button label" },
+  playLabel: { label: "Hero slideshow · play button label" },
   highlights: {
     label: "Highlights",
     hint: "Short ticked points under the About introduction.",

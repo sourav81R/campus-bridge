@@ -168,6 +168,7 @@ export const websiteEditorSchema = z
       "gallery",
       "contact",
       "college",
+      "compare",
       "admin",
       "api",
     ]);

@@ -705,14 +705,32 @@ summary:focus-visible {
   color: var(--navy-950);
   transform: translateY(-2px);
 }
+/* WhatsApp button in the site palette: navy with a gold icon and ring,
+   turning gold with a navy icon on hover, like the social buttons. */
 .sticky-whatsapp {
+  background: var(--navy-gradient);
+  color: var(--gold-300);
+  border: 1px solid rgb(212 176 106 / 0.45);
   box-shadow:
-    0 0 0 6px rgb(18 122 66 / 0.14),
+    0 0 0 6px rgb(212 176 106 / 0.18),
     0 12px 28px -8px rgb(7 17 31 / 0.5);
-  transition: transform 0.3s var(--ease);
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    color 0.3s var(--ease);
 }
-.sticky-whatsapp:hover {
+.sticky-whatsapp:hover,
+.sticky-whatsapp:focus-visible {
+  background: var(--gold-gradient);
+  color: var(--navy-950);
   transform: scale(1.06);
+  box-shadow:
+    0 0 0 7px rgb(212 176 106 / 0.26),
+    0 14px 30px -8px rgb(184 141 67 / 0.6);
+}
+.sticky-whatsapp:focus-visible {
+  outline: 2px solid var(--navy-800);
+  outline-offset: 3px;
 }
 
 /* ---------- Directory, filters, gallery -------------------------------- */

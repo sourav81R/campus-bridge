@@ -6,6 +6,7 @@ import {
   StickyWhatsApp,
 } from "./contact-channels";
 import { EditableLayout } from "./editable-layout";
+import { HeroSlider, type HeroSlide } from "./hero-slider";
 import { pageSections } from "@/lib/page-builder";
 import { BrandLogo } from "./brand-logo";
 import { programmeEnquiry } from "@/lib/programme-enquiry";
@@ -41,6 +42,48 @@ import {
   Building2,
 } from "lucide-react";
 import type { College, SiteContent } from "@/lib/schema";
+
+/** Most slides the hero rotates through (the welcome slide + colleges). */
+const MAX_HERO_SLIDES = 6;
+/**
+ * Hero slides: the welcome message first (hero copy and hero image; its
+ * heading is the page's <h1>), then one slide per college with a cover photo,
+ * featured colleges first. A college whose cover is the hero image is skipped
+ * so no photograph appears twice.
+ */
+function buildHeroSlides(c: SiteContent): HeroSlide[] {
+  const slides: HeroSlide[] = [
+    {
+      image: c.hero.image,
+      imageAlt: c.hero.imageCaption || c.hero.title,
+      badge: c.hero.eyebrow,
+      title: c.hero.title,
+      accent: c.hero.accent,
+      description: c.hero.description,
+    },
+  ];
+  const colleges = [
+    ...c.colleges.filter((college) => college.featured),
+    ...c.colleges.filter((college) => !college.featured),
+  ];
+  for (const college of colleges) {
+    if (slides.length >= MAX_HERO_SLIDES) break;
+    const image = college.images[0];
+    if (!image || slides.some((slide) => slide.image === image)) continue;
+    slides.push({
+      image,
+      imageAlt: `${college.name}, ${college.location}`,
+      badge: [college.category, college.affiliation.split(" • ")[0]]
+        .filter(Boolean)
+        .join(" · "),
+      title: college.name,
+      accent: college.location,
+      description: college.description,
+      link: { label: c.ui.viewCollege, href: `/colleges/${college.id}` },
+    });
+  }
+  return slides;
+}
 
 export function Photo({
   src,
@@ -239,6 +282,7 @@ export function PublicSite({
     c.colleges.some((x) => x.category === area),
   );
   const previews = c.colleges.filter((x) => x.images[0]).slice(0, 4);
+  const heroSlides = buildHeroSlides(c);
   const needle = query.trim().toLowerCase();
   const colleges = c.colleges.filter(
     (x) =>
@@ -304,119 +348,80 @@ export function PublicSite({
   if (page === "home")
     builtIns = {
       hero: (
-        <section
-          className={`hero container${c.hero.image ? "" : " cms-single-column"}`}
+        <HeroSlider
+          slides={heroSlides}
+          label={c.hero.sliderLabel || c.hero.title}
+          slideLabel={c.hero.slideLabel || c.collegeDetailPage.thumbnail}
+          pauseLabel={c.hero.pauseLabel || "Pause"}
+          playLabel={c.hero.playLabel || "Play"}
         >
-          <Reveal className="hero-copy">
-            <p className="eyebrow">
-              <span className="tiny-line" />
-              {c.hero.eyebrow}
-            </p>
-            <h1>
-              {c.hero.title}
-              <br />
-              <em>{c.hero.accent}</em>
-            </h1>
-            <p className="hero-description">{c.hero.description}</p>
-            {c.hero.searchPlaceholder && (
-              <form className="hero-search" action="/colleges" role="search">
-                <Search size={20} aria-hidden="true" />
-                <input
-                  type="search"
-                  name="q"
-                  maxLength={100}
-                  aria-label={c.hero.searchPlaceholder}
-                  placeholder={c.hero.searchPlaceholder}
-                />
-                <button type="submit" className="button">
-                  {c.hero.searchLabel}
-                </button>
-              </form>
-            )}
-            {areaChips.length > 0 && (
-              <div className="hero-chips">
-                {c.hero.popularLabel && <span>{c.hero.popularLabel}</span>}
-                <div className="hero-chip-links">
-                  {areaChips.map((area) => (
-                    <Link key={area} href={`/colleges?category=${area}`}>
-                      {area}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-            <div className="hero-actions">
-              {c.hero.primaryLabel && c.hero.primaryHref && (
-                <Link className="button" href={c.hero.primaryHref}>
-                  {c.hero.primaryLabel}
-                  <Compass size={18} />
-                </Link>
-              )}
-              {c.hero.secondaryLabel && c.hero.secondaryHref && (
-                <Link className="button button-lime" href={c.hero.secondaryHref}>
-                  {c.hero.secondaryLabel}
-                </Link>
-              )}
-            </div>
-            <div className="hero-note">
-              <span className="note-icon">
-                <HeartHandshake size={23} />
-              </span>
-              <p>
-                <strong>{c.labels.noteTitle}</strong>
-                <span>{c.labels.noteBody}</span>
-              </p>
-            </div>
-          </Reveal>
-          {c.hero.image && (
-            <Reveal className="hero-visual">
-              <div className="hero-image">
-                <Photo src={c.hero.image} alt={c.hero.imageCaption} eager />
-                <div className="image-shade" />
-                <div className="campus-caption">
-                  <span className="caption-icon">
-                    <MapPin size={19} />
-                  </span>
-                  <span>{c.hero.imageCaption}</span>
-                </div>
-                <div className="image-corner">
-                  {c.labels.imageBadge}
-                  <br />
-                  <strong>{c.labels.imageBadgeAccent}</strong>
-                </div>
-              </div>
-              {previews.length > 0 && (
-                <Link href="/colleges" className="hero-campuses">
-                  <span className="hero-campus-faces">
-                    {previews.map((college) => (
-                      <img
-                        key={college.id}
-                        src={college.images[0]}
-                        alt=""
-                        loading="lazy"
-                      />
-                    ))}
-                  </span>
-                  <span>
-                    <strong>{c.colleges.length}</strong>{" "}
-                    {c.hero.campusesLabel}
-                  </span>
-                </Link>
-              )}
-              <div className="floating-note">
-                <span className="floating-icon">
-                  <GraduationCap size={28} />
-                </span>
-                <div>
-                  <strong>{c.labels.floatingTitle}</strong>
-                  <span>{c.labels.floatingBody}</span>
-                </div>
-                <span className="spark">✳</span>
-              </div>
-              <span className="hero-orbit" />
-            </Reveal>
+          {c.hero.searchPlaceholder && (
+            <form className="hero-search" action="/colleges" role="search">
+              <Search size={20} aria-hidden="true" />
+              <input
+                type="search"
+                name="q"
+                maxLength={100}
+                aria-label={c.hero.searchPlaceholder}
+                placeholder={c.hero.searchPlaceholder}
+              />
+              <button type="submit" className="button">
+                {c.hero.searchLabel}
+              </button>
+            </form>
           )}
-        </section>
+          {areaChips.length > 0 && (
+            <div className="hero-chips">
+              {c.hero.popularLabel && <span>{c.hero.popularLabel}</span>}
+              <div className="hero-chip-links">
+                {areaChips.map((area) => (
+                  <Link key={area} href={`/colleges?category=${area}`}>
+                    {area}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="hero-actions">
+            {c.hero.primaryLabel && c.hero.primaryHref && (
+              <Link className="button button-lime" href={c.hero.primaryHref}>
+                {c.hero.primaryLabel}
+                <Compass size={18} />
+              </Link>
+            )}
+            {c.hero.secondaryLabel && c.hero.secondaryHref && (
+              <Link className="button hero-button-ghost" href={c.hero.secondaryHref}>
+                {c.hero.secondaryLabel}
+              </Link>
+            )}
+          </div>
+          <ul className="hero-trust">
+            {previews.length > 0 && (
+              <li>
+                <span className="hero-campus-faces" aria-hidden="true">
+                  {previews.map((college) => (
+                    <img key={college.id} src={college.images[0]} alt="" loading="lazy" />
+                  ))}
+                </span>
+                <span>
+                  <strong>{c.colleges.length}</strong> {c.hero.campusesLabel}
+                </span>
+              </li>
+            )}
+            {c.labels.noteTitle && (
+              <li>
+                <HeartHandshake size={16} aria-hidden="true" />
+                {c.labels.noteTitle}
+              </li>
+            )}
+            {c.labels.region && (
+              <li>
+                <MapPin size={16} aria-hidden="true" />
+                {c.labels.region}
+              </li>
+            )}
+          </ul>
+        </HeroSlider>
       ),
       trust: <TrustStrip labels={c.labels} />,
       stats: <StatsBand c={c} />,

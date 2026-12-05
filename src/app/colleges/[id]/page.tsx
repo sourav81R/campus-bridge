@@ -4,6 +4,9 @@ import { getContent } from "@/lib/content";
 import { PublicSite } from "@/components/public-site";
 import { CollegeDetail } from "@/components/college-detail";
 import { publicContent } from "@/lib/public-content";
+import { JsonLdScript } from "@/components/json-ld-script";
+import { collegeStructuredData, pageMetadata } from "@/lib/seo";
+import { siteUrl } from "@/lib/site-url";
 export const dynamic = "force-dynamic";
 const getCollege = cache(async (id: string) => {
   const { content } = await getContent();
@@ -17,11 +20,14 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { college } = await getCollege(id);
-  return {
-    title: college.name,
-    description: college.description.slice(0, 160),
-  };
+  const { content, college } = await getCollege(id);
+  return pageMetadata(content, {
+    title: `${college.name}: Courses & Admission`,
+    description: college.details.overview || college.description,
+    path: `/colleges/${college.id}`,
+    image: college.images[0],
+    imageAlt: `${college.name} campus, ${college.location}`,
+  });
 }
 export default async function CollegePage({
   params,
@@ -32,8 +38,13 @@ export default async function CollegePage({
   const { content, college } = await getCollege(id);
   const site = publicContent(content);
   return (
-    <PublicSite content={site} page="colleges">
-      <CollegeDetail key={college.id} college={college} content={site} />
-    </PublicSite>
+    <>
+      <JsonLdScript
+        data={collegeStructuredData(content, college, await siteUrl())}
+      />
+      <PublicSite content={site} page="colleges">
+        <CollegeDetail key={college.id} college={college} content={site} />
+      </PublicSite>
+    </>
   );
 }

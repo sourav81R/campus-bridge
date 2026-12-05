@@ -8,11 +8,11 @@ test("public pages render, campus images load, search and filters work", async (
       name: "Your future deserves the right campus.",
     }),
   ).toBeVisible();
-  await expect(page.locator(".hero-image img")).toBeVisible();
+  await expect(page.locator(".hero-stage-photo.is-active img")).toBeVisible();
   await expect
     .poll(() =>
       page
-        .locator(".hero-image img")
+        .locator(".hero-stage-photo.is-active img")
         .evaluate((img: HTMLImageElement) => img.naturalWidth),
     )
     .toBeGreaterThan(0);

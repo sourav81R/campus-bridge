@@ -43,7 +43,9 @@ Copy `.env.example` to `.env` and fill in the values. **Never commit `.env`** (i
 | `FIREBASE_CLIENT_EMAIL` | For admin | No | Firebase Admin service-account email |
 | `FIREBASE_PRIVATE_KEY` | For admin | No | Service-account private key (escaped `\n` allowed) |
 | `NEXT_PUBLIC_FIREBASE_*` | For admin sign-in | Yes | Firebase Web SDK config (public by design) |
-| `SITE_URL` | No | No | Public origin for `sitemap.xml`/`robots.txt`, e.g. `https://example.com`. Defaults to the request host. |
+| `SITE_URL` | **Yes in production** | No | Public origin, e.g. `https://example.com`, used for canonical URLs, Open Graph links, structured data, `sitemap.xml` and `robots.txt`. Defaults to the request host (fine locally, but set it in production so search engines always see one consistent domain). |
+| `GOOGLE_SITE_VERIFICATION` | No | Yes (meta tag) | Google Search Console HTML-tag verification code |
+| `BING_SITE_VERIFICATION` | No | Yes (meta tag) | Bing Webmaster Tools `msvalidate.01` code |
 | `TURNSTILE_SECRET_KEY` | No | No | Cloudflare Turnstile server verification for enquiries |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | No | Yes | Turnstile widget key (set before building) |
 
@@ -77,7 +79,8 @@ Copy `.env.example` to `.env` and fill in the values. **Never commit `.env`** (i
 Changes stay in your session until you choose **Save changes**, which publishes them to every public page. Optimistic revision checks stop two administrators from silently overwriting each other.
 
 - **Home / About us / Gallery / Contact:** headings, text, buttons, links and hero/about images. The Home tab also holds the *discover* (statistics and study areas), *affordability* (checklist and budget-planner labels and cost rows) and *faq* (questions and answers) content, and the CTA.
-- **Pages & layout:** reorder or hide any section (including the new stats, study areas, affordability and FAQ sections), add custom sections (heading, text, image, button), or create standalone pages as drafts or published, optionally in the navigation.
+  - **Hero slideshow:** the Home hero is a full-width navy stage that rotates every 5 seconds. The first slide is the welcome message (hero eyebrow, title, accent, description and hero image; its heading is the page's only `<h1>`). It is followed by one slide per college with a cover photo, featured colleges first, up to six slides. Each slide's photo is washed in behind the text and slowly zooms. Photo and text crossfade together, the heading's words glide in one by one, and college slides link to their college page. The search box, study-area shortcuts, both buttons and the trust chips stay fixed. Autoplay pauses with the pause button, while keyboard focus or typing is inside the hero, and in background tabs. Visitors who prefer reduced motion get no autoplay or animation. To change the photos, change the hero image or a college's cover (**Make cover**). The slideshow's screen-reader and button labels are editable on the Home tab. The code is in `src/components/hero-slider.tsx`, with styles under *Home hero stage* in `src/app/premium.css`.
+- **Pages & layout:** reorder or hide any section (including the new stats, study areas, affordability and FAQ sections), add custom sections (heading, text, image, button), or create standalone pages as drafts or published, optionally in the navigation. Built-in addresses (`about`, `colleges`, `gallery`, `contact`, `compare`, `admin`, `api`, …) are reserved and cannot be used as a custom page's address.
 - **Colleges:** add, edit, feature (the first three featured appear on Home) or remove colleges. Each college has a section editor, detail editor (overview, facts, streams and specialisations, sources) and an album of up to 10 photos (JPEG/PNG/WebP, max 5 MB; resized, stripped of metadata and stored as WebP). **Make cover** sets the card image. **Add available campus photos from starter catalogue** adds only photos that are not already in the album.
 - **Contact & socials:** primary phone and email for the top bar, extra contacts for the footer and Contact page, social profile links, and the WhatsApp button (number with country code, optional prefilled message).
 - **Contact:** form labels, plus the optional *budget* question and its answer options.
@@ -92,6 +95,33 @@ Removing a photo detaches it but keeps the original in GridFS, so other pages th
 Public enquiries require explicit consent, are validated on the server, include a honeypot field, and are limited to five per email address per hour. Set both Turnstile variables for stronger bot protection. For a public launch, also deploy behind a host-level request-size limit and IP rate limiter, because the email-based limit cannot stop distributed spam.
 
 Contact phone and email are blank until the owner enters real details. Add the business identity, support contacts and your privacy/retention wording before accepting real student enquiries.
+
+## Search engine optimisation (SEO)
+
+Everything below is generated from the live content, so edits in `/admin` (new colleges, page text, published pages, photos) reach search engines without a code change. The helpers live in `src/lib/seo.ts`.
+
+| What | Where it comes from |
+| --- | --- |
+| **Title and description** for every page. The home page uses *Site settings → Search metadata*; other pages use their own heading text (About, Colleges, Gallery, Contact, custom pages). College pages are titled “*College name*: Courses & Admission” and described by their overview. Descriptions are trimmed to about 160 characters at a word boundary. | `src/app/**/page.tsx`, `pageMetadata()` |
+| **Canonical URL** on every page, so filtered links such as `/colleges?category=Pharmacy` count as `/colleges`. | `alternates.canonical` |
+| **Open Graph and Twitter cards** (title, description, large image) for link previews on WhatsApp, Facebook, LinkedIn and X. College pages use their cover photo; other pages use the hero image. | `pageMetadata()` |
+| **Structured data (JSON-LD)**: `Organization` + `WebSite` on Home, `FAQPage` for the FAQ, `CollegeOrUniversity` + `BreadcrumbList` on each college page, `ItemList` of colleges on `/colleges`, and breadcrumbs on the other pages. Only facts shown on the page are used: no ratings, fees or rankings. | `src/lib/seo.ts`, `src/components/json-ld-script.tsx` |
+| **`/sitemap.xml`**: Home, Colleges, every college page, About, Gallery, Contact and published custom pages, with image entries for campus photos (for Google Images) and `<lastmod>` set to the time content was last saved. | `src/app/sitemap.ts` |
+| **`/robots.txt`**: allows the site and the campus photos under `/api/images/`, blocks `/admin` and the other `/api/` routes, and links the sitemap. | `src/app/robots.ts` |
+| **Indexing rules**: public pages allow large image previews and full snippets. `/compare` is `noindex, follow` and is left out of the sitemap, because it is built from each visitor's on-device shortlist and is empty for crawlers. `/admin` is `noindex, nofollow`. Unknown addresses return a real 404. | `layout.tsx`, `compare/page.tsx`, `admin/page.tsx` |
+
+All structured data is escaped before it is written into the page (`src/lib/json-ld.ts`), so admin-entered text such as `</script>` cannot break out of the script tag.
+
+### Getting indexed by Google (launch checklist)
+
+1. Set `SITE_URL` to the final HTTPS domain (no trailing slash), then rebuild and restart. Redirect the `www`/non-`www` variant and plain HTTP to that one origin at your host.
+2. In [Google Search Console](https://search.google.com/search-console), add a **URL-prefix** property for that origin and choose **HTML tag** verification. Put the `content` value in `GOOGLE_SITE_VERIFICATION`, restart, then click **Verify**. (DNS verification of a domain property also works and needs no variable.)
+3. In Search Console → **Sitemaps**, submit `sitemap.xml`. Use **URL inspection → Request indexing** for the home page and a few college pages.
+4. Optionally repeat with [Bing Webmaster Tools](https://www.bing.com/webmasters) (`BING_SITE_VERIFICATION`); Bing can also import the Search Console property.
+5. Check the structured data with the [Rich Results Test](https://search.google.com/test/rich-results) and link previews with each network's sharing debugger.
+6. In `/admin`, give every college a real overview and every photo meaningful content. Unique, helpful text is what ranks: technical SEO only makes sure search engines can find and understand it.
+
+Ranking depends on content quality, competition and links from other websites, which code cannot guarantee. Google normally takes days to weeks to crawl a new site.
 
 ## College content and photographs
 
@@ -109,12 +139,14 @@ src/
                     /colleges/[id], /compare, /admin, /api/*, sitemap.ts, robots.ts
                     Stylesheets: globals.css → college-detail.css → contact-channels.css
                     → theme.css (navy & champagne theme) → experience.css (new features)
+                    → premium.css (heroes and homepage polish)
   components/       public-site (layout, directory, gallery, enquiry form),
                     home-sections (stats, study areas, affordability planner, FAQ),
                     shortlist + compare-colleges, college-detail, admin-studio and editors
   lib/              schema.ts (Zod content model), site-extras.ts (new editable copy + defaults),
                     seed.ts (starter content), public-content.ts (data trimmed for the browser),
-                    programme-enquiry.ts (safe enquiry prefill), db.ts, auth.ts, admin-catalogue.ts
+                    programme-enquiry.ts (safe enquiry prefill), db.ts, auth.ts, admin-catalogue.ts,
+                    seo.ts (page metadata + structured data), json-ld.ts (safe JSON-LD escaping)
 scripts/            seed.ts, admin.ts, prepare-college-photos.mjs
 tests/              Unit tests (*.test.ts) and Playwright browser tests (browser/*.spec.ts)
 docs/               Research data, photo manifests and screenshots
@@ -125,8 +157,9 @@ Content saved before a feature existed keeps working: every new field has a defa
 ## Testing
 
 ```powershell
-npm test            # 24 unit tests: validation, content upgrades, page builder, contact channels,
-                    # college details, budget prefill, trimmed public data
+npm test            # 28 unit tests: validation, content upgrades, page builder, contact channels,
+                    # college details, budget prefill, trimmed public data, JSON-LD escaping,
+                    # reserved page addresses
 npm run typecheck
 npm run build
 ```
@@ -139,12 +172,12 @@ npm start                 # in one terminal
 npx playwright test       # in another
 ```
 
-It covers navigation (desktop and mobile), search and filters, the gallery and album lightbox, college pages, programme and budget enquiry prefill, shortlist and compare, the FAQ, the sitemap, honest failure when the enquiry service is unavailable, and anonymous admin denial. Set `PLAYWRIGHT_BASE_URL` to test another address, and `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use a locally installed Chromium.
+It covers navigation (desktop and mobile), search and filters, the gallery and album lightbox, college pages, programme and budget enquiry prefill, shortlist and compare, the FAQ, the sitemap, honest failure when the enquiry service is unavailable, and anonymous admin denial. Set `PLAYWRIGHT_BASE_URL` to test another address, and `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use a locally installed Chromium (for example `C:/Program Files/Google/Chrome/Application/chrome.exe`) if `npx playwright install` has not been run.
 
 Authentication, live MongoDB writes, uploads and admin edits need real credentials to verify end to end.
 
 ## Deployment
 
-Deploy to a Node.js host that supports Next.js server routes and outbound TCP connections to MongoDB: `npm ci`, `npm run build`, `npm start` (or the host's Next.js adapter). Set the server secrets in the host's environment settings, and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` before building. Make sure the platform accepts 5 MB uploads (some serverless hosts have lower request limits).
+Deploy to a Node.js host that supports Next.js server routes and outbound TCP connections to MongoDB: `npm ci`, `npm run build`, `npm start` (or the host's Next.js adapter). Set the server secrets and `SITE_URL` in the host's environment settings, and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` before building. Then follow the [SEO launch checklist](#getting-indexed-by-google-launch-checklist). Make sure the platform accepts 5 MB uploads (some serverless hosts have lower request limits).
 
 This app is not a static export, and it cannot run on edge/Worker runtimes such as Cloudflare Workers, which do not provide the raw TCP connections the MongoDB Node driver needs.

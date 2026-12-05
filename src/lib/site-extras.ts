@@ -209,12 +209,20 @@ export const defaultHeroExtras = {
   searchLabel: "Search",
   popularLabel: "Popular:",
   campusesLabel: "JIS Group campuses to explore",
+  sliderLabel: "Campus photographs",
+  slideLabel: "Show photograph",
+  pauseLabel: "Pause slideshow",
+  playLabel: "Play slideshow",
 };
 export const heroExtrasShape = {
   searchPlaceholder: copy.default(defaultHeroExtras.searchPlaceholder),
   searchLabel: copy.default(defaultHeroExtras.searchLabel),
   popularLabel: copy.default(defaultHeroExtras.popularLabel),
   campusesLabel: copy.default(defaultHeroExtras.campusesLabel),
+  sliderLabel: copy.default(defaultHeroExtras.sliderLabel),
+  slideLabel: copy.default(defaultHeroExtras.slideLabel),
+  pauseLabel: copy.default(defaultHeroExtras.pauseLabel),
+  playLabel: copy.default(defaultHeroExtras.playLabel),
 };
 
 export const defaultAboutExtras = {

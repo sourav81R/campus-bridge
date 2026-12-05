@@ -22,6 +22,7 @@ import {
   HeartHandshake,
 } from "lucide-react";
 import type { SiteContent } from "@/lib/schema";
+import { jsonLd } from "@/lib/json-ld";
 
 const categories = ["Engineering", "Pharmacy", "Hospitality"] as const;
 const MAX_AMOUNT = 99_999_999;
@@ -390,9 +391,9 @@ export function Faq({ c }: { c: SiteContent }) {
   const t = c.faq;
   const questions = t.questions.filter((q) => q.question && q.answer);
   const [open, setOpen] = useState(0);
-  const jsonLd = useMemo(
+  const faqJsonLd = useMemo(
     () =>
-      JSON.stringify({
+      jsonLd({
         "@context": "https://schema.org",
         "@type": "FAQPage",
         mainEntity: questions.map((q) => ({
@@ -400,7 +401,7 @@ export function Faq({ c }: { c: SiteContent }) {
           name: q.question,
           acceptedAnswer: { "@type": "Answer", text: q.answer },
         })),
-      }).replace(/</g, "\\u003c"),
+      }),
     [questions],
   );
   if (!questions.length) return null;
@@ -440,7 +441,7 @@ export function Faq({ c }: { c: SiteContent }) {
       </div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd }}
+        dangerouslySetInnerHTML={{ __html: faqJsonLd }}
       />
     </section>
   );
