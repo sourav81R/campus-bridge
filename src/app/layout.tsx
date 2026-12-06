@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
-import { getContent } from "@/lib/content";
-import { seedContent } from "@/lib/seed";
+import { getPublicContent } from "@/lib/content";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 import "./college-detail.css";
@@ -25,9 +24,7 @@ const display = Fraunces({
 export const viewport: Viewport = { themeColor: "#0e213c" };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { content } = await getContent().catch(() => ({
-    content: seedContent,
-  }));
+  const { content } = await getPublicContent();
   const { title, description, favicon } = content.editor.metadata;
   // Resolves relative canonical, Open Graph and Twitter URLs to absolute ones.
   let metadataBase: URL | undefined;

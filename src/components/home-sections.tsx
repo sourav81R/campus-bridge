@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import type { SiteContent } from "@/lib/schema";
 import { jsonLd } from "@/lib/json-ld";
+import { responsiveImage, SIZES } from "@/lib/image-sizes";
 
 const categories = ["Engineering", "Pharmacy", "Hospitality"] as const;
 const MAX_AMOUNT = 99_999_999;
@@ -193,7 +194,13 @@ export function StudyAreas({ c }: { c: SiteContent }) {
                 className="area-card"
               >
                 {area.image && (
-                  <img src={area.image} alt="" loading="lazy" />
+                  <img
+                    src={area.image}
+                    {...responsiveImage(area.image, SIZES.card)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
                 )}
                 <span className="area-shade" />
                 <span className="area-icon">

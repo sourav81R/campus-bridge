@@ -191,7 +191,7 @@ a.contact-entry:hover {
   height: 29px;
 }
 
-.site-footer:has(+ .sticky-whatsapp) .footer-bottom {
+.site-footer:has(~ .back-to-top, ~ .wa-chat, ~ .sticky-whatsapp) .footer-bottom {
   padding-inline-end: 4rem;
 }
 

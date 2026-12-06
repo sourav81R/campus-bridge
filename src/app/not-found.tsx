@@ -1,12 +1,17 @@
 import Link from "next/link";
-export default function NotFound() {
+import { getPublicContent } from "@/lib/content";
+
+/** The 404 page. Its wording is edited in /admin (Site settings → labels). */
+export default async function NotFound() {
+  const { content } = await getPublicContent();
+  const t = content.labels;
   return (
     <main className="container section">
-      <p className="eyebrow">404</p>
-      <h1>A different path awaits.</h1>
-      <p>This page could not be found.</p>
+      <p className="eyebrow">{t.notFoundEyebrow}</p>
+      <h1>{t.notFoundTitle}</h1>
+      <p>{t.notFoundBody}</p>
       <Link href="/" className="button">
-        Back to home
+        {t.notFoundButton}
       </Link>
     </main>
   );

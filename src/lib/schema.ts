@@ -248,6 +248,20 @@ export const contentSchema = z
       skipContent: text,
       previousPhoto: text,
       nextPhoto: text,
+      footerLinks: text.default("Useful links"),
+      enquiryError: text.default(
+        "Unable to send your enquiry. Please try again later.",
+      ),
+      enquiryTooLarge: text.default(
+        "Your enquiry is too large. Please shorten your message.",
+      ),
+      enquiryTooMany: text.default(
+        "Too many enquiries from this email. Please try again in an hour.",
+      ),
+      notFoundEyebrow: text.default("404"),
+      notFoundTitle: text.default("A different path awaits."),
+      notFoundBody: text.default("This page could not be found."),
+      notFoundButton: text.default("Back to home"),
     }),
     hero: z.object({
       eyebrow: copy,

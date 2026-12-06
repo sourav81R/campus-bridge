@@ -94,7 +94,10 @@ test("an unavailable enquiry service shows a form error", async ({ page }) => {
     .fill("I would like to understand admission eligibility.");
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Send my enquiry" }).click();
-  await expect(page.locator(".form-error")).toContainText("unavailable");
+  // The admin-editable message for an unavailable service.
+  await expect(page.locator(".form-error")).toContainText(
+    "Unable to send your enquiry",
+  );
   await expect(
     page.getByRole("heading", { name: "Thank you for reaching out." }),
   ).toHaveCount(0);

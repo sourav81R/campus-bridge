@@ -344,6 +344,39 @@ export function ContactChannelsEditor({
             onChange={(event) => update({ whatsappLabel: event.target.value })}
           />
         </label>
+        <p className="studio-hint">
+          Hovering (or tapping) the button opens a chat pop-up. Visitors type a
+          message and send it on WhatsApp; the prefilled message above is
+          shown as the starting text.
+        </p>
+        {(
+          [
+            ["whatsappTitle", "Chat pop-up title (blank: “Welcome to” + brand)"],
+            ["whatsappGreeting", "Chat pop-up greeting bubble"],
+            ["whatsappPlaceholder", "Message box placeholder"],
+            ["whatsappSend", "Send button text"],
+            ["whatsappClose", "Close button label (screen readers)"],
+          ] as const
+        ).map(([key, text]) => (
+          <label key={key}>
+            {text}
+            <input
+              value={channels[key]}
+              maxLength={100}
+              onChange={(event) => update({ [key]: event.target.value })}
+            />
+          </label>
+        ))}
+        <label>
+          “Back to top” button label (screen readers)
+          <input
+            value={channels.backToTopLabel}
+            maxLength={100}
+            onChange={(event) =>
+              update({ backToTopLabel: event.target.value })
+            }
+          />
+        </label>
         {whatsapp && (
           <a
             className="text-link"

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getContent } from "@/lib/content";
-import { seedContent } from "@/lib/seed";
+import { contentUnavailable, getPublicContent } from "@/lib/content";
 import { siteUrl } from "@/lib/site-url";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -19,10 +18,10 @@ export const dynamic = "force-dynamic";
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = await siteUrl();
-  const { content, updatedAt } = await getContent().catch(() => ({
-    content: seedContent,
-    updatedAt: undefined,
-  }));
+  const { content, updatedAt, fallback } = await getPublicContent();
+  // A sitemap built from stand-in content would tell search engines that
+  // admin-added colleges and pages are gone. Fail instead; crawlers retry.
+  if (fallback) contentUnavailable();
   const lastModified = updatedAt;
   const images = (urls: (string | undefined)[]) => {
     const list = [

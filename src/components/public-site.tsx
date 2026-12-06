@@ -18,6 +18,7 @@ import {
   TrustStrip,
 } from "./home-sections";
 import { ShortlistBar, ShortlistLink, ShortlistToggle } from "./shortlist";
+import { BackToTop } from "./back-to-top";
 import {
   AboutCoverage,
   AboutHero,
@@ -37,11 +38,12 @@ import {
   Check,
   BookOpen,
   Compass,
-  HeartHandshake,
+  MessageCircle,
   Plus,
   Building2,
 } from "lucide-react";
 import type { College, SiteContent } from "@/lib/schema";
+import { responsiveImage, SIZES } from "@/lib/image-sizes";
 
 /** Most slides the hero rotates through (the welcome slide + colleges). */
 const MAX_HERO_SLIDES = 6;
@@ -90,11 +92,14 @@ export function Photo({
   alt,
   className = "",
   eager = false,
+  sizes = SIZES.card,
 }: {
   src: string;
   alt: string;
   className?: string;
   eager?: boolean;
+  /** Rendered width hint, so the browser downloads a suitably small file. */
+  sizes?: string;
 }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [src]);
@@ -106,9 +111,11 @@ export function Photo({
   ) : (
     <img
       src={src}
+      {...responsiveImage(src, sizes)}
       alt={alt}
       className={className}
       loading={eager ? "eager" : "lazy"}
+      decoding="async"
       onError={() => setFailed(true)}
     />
   );
@@ -281,7 +288,6 @@ export function PublicSite({
   const areaChips = ["Engineering", "Pharmacy", "Hospitality"].filter((area) =>
     c.colleges.some((x) => x.category === area),
   );
-  const previews = c.colleges.filter((x) => x.images[0]).slice(0, 4);
   const heroSlides = buildHeroSlides(c);
   const needle = query.trim().toLowerCase();
   const colleges = c.colleges.filter(
@@ -351,9 +357,6 @@ export function PublicSite({
         <HeroSlider
           slides={heroSlides}
           label={c.hero.sliderLabel || c.hero.title}
-          slideLabel={c.hero.slideLabel || c.collegeDetailPage.thumbnail}
-          pauseLabel={c.hero.pauseLabel || "Pause"}
-          playLabel={c.hero.playLabel || "Play"}
         >
           {c.hero.searchPlaceholder && (
             <form className="hero-search" action="/colleges" role="search">
@@ -392,35 +395,10 @@ export function PublicSite({
             {c.hero.secondaryLabel && c.hero.secondaryHref && (
               <Link className="button hero-button-ghost" href={c.hero.secondaryHref}>
                 {c.hero.secondaryLabel}
+                <MessageCircle size={18} aria-hidden="true" />
               </Link>
             )}
           </div>
-          <ul className="hero-trust">
-            {previews.length > 0 && (
-              <li>
-                <span className="hero-campus-faces" aria-hidden="true">
-                  {previews.map((college) => (
-                    <img key={college.id} src={college.images[0]} alt="" loading="lazy" />
-                  ))}
-                </span>
-                <span>
-                  <strong>{c.colleges.length}</strong> {c.hero.campusesLabel}
-                </span>
-              </li>
-            )}
-            {c.labels.noteTitle && (
-              <li>
-                <HeartHandshake size={16} aria-hidden="true" />
-                {c.labels.noteTitle}
-              </li>
-            )}
-            {c.labels.region && (
-              <li>
-                <MapPin size={16} aria-hidden="true" />
-                {c.labels.region}
-              </li>
-            )}
-          </ul>
         </HeroSlider>
       ),
       trust: <TrustStrip labels={c.labels} />,
@@ -737,8 +715,8 @@ export function PublicSite({
               <p>{c.footer.description}</p>
             </div>
             {visibility.footerNavigation && (
-              <nav className="footer-useful" aria-label="Useful links">
-                <h2 className="footer-label">Useful Links</h2>
+              <nav className="footer-useful" aria-label={c.labels.footerLinks}>
+                <h2 className="footer-label">{c.labels.footerLinks}</h2>
                 <ul className="footer-links">
                   {links
                     .filter((link) => link.label)
@@ -760,7 +738,8 @@ export function PublicSite({
         </footer>
       )}
       {page !== "compare" && <ShortlistBar content={c} />}
-      <StickyWhatsApp channels={c.contactChannels} />
+      <BackToTop label={c.contactChannels.backToTopLabel} />
+      <StickyWhatsApp channels={c.contactChannels} brand={c.brand} />
       {lightbox && (
         <Dialog
           onClose={() => setLightbox(null)}
@@ -771,6 +750,7 @@ export function PublicSite({
             src={lightbox.src}
             alt={lightbox.name}
             className="lightbox-image"
+            sizes={SIZES.full}
           />
           <p className="lightbox-label">{lightbox.name}</p>
         </Dialog>
@@ -834,18 +814,25 @@ function EnquiryForm({ c }: { c: SiteContent }) {
       const result = (await res.json().catch(() => ({}))) as {
         error?: string;
       };
+      // Validation problems (400) keep the server's specific message; the
+      // others use the wording edited in /admin.
       if (!res.ok)
         throw Error(
-          result.error ||
-            (res.status === 413
-              ? "Your enquiry is too large. Please shorten your message."
-              : "Unable to send your enquiry. Please try again later."),
+          res.status === 413
+            ? c.labels.enquiryTooLarge
+            : res.status === 429
+              ? c.labels.enquiryTooMany
+              : (res.status === 400 && result.error) || c.labels.enquiryError,
         );
       setSuccess(true);
       form.reset();
     } catch (e) {
       setStatus(
-        e instanceof Error ? e.message : "Unable to send your enquiry.",
+        // Network failures (TypeError: "Failed to fetch") get the friendly
+        // message too, never the browser's technical wording.
+        e instanceof Error && !(e instanceof TypeError) && e.message
+          ? e.message
+          : c.labels.enquiryError,
       );
       if (widgetId.current) window.turnstile?.reset(widgetId.current);
       setToken("");

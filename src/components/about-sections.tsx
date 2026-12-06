@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { SiteContent } from "@/lib/schema";
 import { Appear } from "./home-sections";
+import { responsiveImage, SIZES } from "@/lib/image-sizes";
 
 const categories = ["Engineering", "Pharmacy", "Hospitality"] as const;
 const serviceIcons = [
@@ -69,7 +70,12 @@ export function AboutHero({ c }: { c: SiteContent }) {
       {a.image && (
         <Appear className="about-visual" delay={0.1}>
           <div className="about-photo">
-            <img src={a.image} alt={c.editor.copy.aboutImageAlt} />
+            <img
+              src={a.image}
+              {...responsiveImage(a.image, SIZES.half)}
+              alt={c.editor.copy.aboutImageAlt}
+              decoding="async"
+            />
           </div>
           {a.visualBadge && (
             <span className="about-badge">

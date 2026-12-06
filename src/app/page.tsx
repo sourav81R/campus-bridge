@@ -1,12 +1,15 @@
-import { getContent } from "@/lib/content";
+import { getPublicContent } from "@/lib/content";
 import { PublicSite } from "@/components/public-site";
 import { publicContent } from "@/lib/public-content";
 import { JsonLdScript } from "@/components/json-ld-script";
 import { pageMetadata, siteStructuredData } from "@/lib/seo";
 import { siteUrl } from "@/lib/site-url";
-export const dynamic = "force-dynamic";
+// Cached and refreshed every minute; saving in /admin refreshes at once
+// (revalidatePath in api/admin/content). Without SITE_URL the pages read the
+// request host and therefore render per request instead.
+export const revalidate = 60;
 export async function generateMetadata() {
-  const { content } = await getContent();
+  const { content } = await getPublicContent();
   return pageMetadata(content, {
     path: "/",
     description: content.editor.metadata.description,
@@ -15,7 +18,7 @@ export async function generateMetadata() {
   });
 }
 export default async function Page() {
-  const { content } = await getContent();
+  const { content } = await getPublicContent();
   return (
     <>
       <JsonLdScript data={siteStructuredData(content, await siteUrl())} />

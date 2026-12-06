@@ -11,6 +11,7 @@ import {
   contactChannelsSchema,
   defaultContactChannels,
   whatsappHref,
+  whatsappLink,
 } from "../src/lib/contact-channels";
 import { normalizeContent } from "../src/lib/normalize-content";
 import { seedContent } from "../src/lib/seed";
@@ -32,7 +33,10 @@ test("legacy settings preserve real details and direct the unconfigured WhatsApp
   );
   assert.match(
     renderToStaticMarkup(
-      createElement(StickyWhatsApp, { channels: content.contactChannels }),
+      createElement(StickyWhatsApp, {
+        channels: content.contactChannels,
+        brand: "CampusBridge",
+      }),
     ),
     /(?=.*href="\/contact")(?=.*WhatsApp not listed)/,
   );
@@ -59,7 +63,10 @@ test("unconfigured public contact areas show labelled placeholders, without exte
   );
   assert.equal(
     renderToStaticMarkup(
-      createElement(StickyWhatsApp, { channels: hidden.contactChannels }),
+      createElement(StickyWhatsApp, {
+        channels: hidden.contactChannels,
+        brand: "CampusBridge",
+      }),
     ),
     "",
   );
@@ -131,5 +138,37 @@ test("WhatsApp encodes the optional message and respects disabled and invalid se
       socials: [{ platform: "Other", label: "", url: "javascript:alert(1)" }],
     }).success,
     false,
+  );
+});
+
+test("a configured WhatsApp number renders the chat pop-up trigger", () => {
+  const channels = contactChannelsSchema.parse({
+    whatsappNumber: "+91 98765 43210",
+  });
+  const html = renderToStaticMarkup(
+    createElement(StickyWhatsApp, { channels, brand: "CampusBridge" }),
+  );
+  assert.match(html, /<button[^>]*class="sticky-whatsapp"/);
+  assert.match(html, /aria-haspopup="dialog"/);
+  assert.match(html, /aria-expanded="false"/);
+});
+
+test("chat messages become safe wa.me links for the configured number", () => {
+  const channels = contactChannelsSchema.parse({
+    whatsappNumber: "+91 98765 43210",
+    whatsappMessage: "Hello",
+  });
+  assert.equal(
+    whatsappLink(channels, "Fees for B.Tech & hostel?"),
+    "https://wa.me/919876543210?text=Fees+for+B.Tech+%26+hostel%3F",
+  );
+  // An empty box falls back to the configured prefilled message.
+  assert.equal(
+    whatsappLink(channels, "   "),
+    "https://wa.me/919876543210?text=Hello",
+  );
+  assert.equal(
+    whatsappLink({ ...channels, showWhatsApp: false }, "Hi"),
+    null,
   );
 });

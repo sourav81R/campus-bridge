@@ -3,6 +3,7 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Heart, Scale, X } from "lucide-react";
 import type { SiteContent } from "@/lib/schema";
+import { responsiveImage } from "@/lib/image-sizes";
 
 /*
  * The shortlist is a per-device convenience kept in localStorage. Storage can
@@ -148,7 +149,12 @@ export function ShortlistBar({ content }: { content: SiteContent }) {
         {chosen.map((college) => (
           <span key={college.id} className="shortlist-face" title={college.name}>
             {college.images[0] ? (
-              <img src={college.images[0]} alt="" />
+              <img
+                src={college.images[0]}
+                {...responsiveImage(college.images[0], "48px")}
+                alt=""
+                decoding="async"
+              />
             ) : (
               college.shortName.slice(0, 2)
             )}

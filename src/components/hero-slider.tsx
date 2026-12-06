@@ -1,8 +1,16 @@
 "use client";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { responsiveImage, SIZES } from "@/lib/image-sizes";
+
+/** The animated dot-and-line background, in its own chunk and client-only. */
+const HeroNetwork = dynamic(
+  () => import("./hero-network").then((module) => module.HeroNetwork),
+  { ssr: false },
+);
 
 export type HeroSlide = {
   /** Background photograph for this slide. */
@@ -20,11 +28,21 @@ export type HeroSlide = {
   link?: { label: string; href: string };
 };
 
-/** Time each slide stays on screen. Matches the CSS progress and zoom. */
+/** Time each slide stays on screen. Matches the CSS zoom. */
 const INTERVAL = 5000;
 const SWIPE_DISTANCE = 50;
 /** Longest stagger, so even a very long heading settles well inside 5 s. */
 const MAX_STAGGERED_WORDS = 11;
+
+/**
+ * Whether to download and run the background network. Mirrors the guard inside
+ * HeroNetwork; kept here so devices that would not animate it never fetch it.
+ */
+function networkWanted() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return false;
+  return (navigator.hardwareConcurrency ?? 8) > 4;
+}
 
 /**
  * The home hero as a full-width slideshow.
@@ -33,48 +51,44 @@ const MAX_STAGGERED_WORDS = 11;
  * classes, and CSS does the animating: the photo layers and the slide text
  * crossfade together (850 ms), the visible photo zooms slowly (1 → 1.12 over
  * 5.85 s), and the heading's words glide in one by one. Nothing waits on an
- * exit animation, so the rotation can never stall.
+ * exit animation, so the rotation can never stall. Behind everything, a
+ * canvas of drifting gold dots joined by fine lines (HeroNetwork).
  *
  * Everything that is the same on every slide (search, study-area shortcuts,
- * buttons, trust chips) is passed as `children` and stays still.
+ * buttons) is passed as `children` and stays still.
+ *
+ * There are no on-screen slide controls. Visitors can swipe on touch screens;
+ * autoplay pauses while keyboard focus (or typing) is inside the hero and in
+ * background tabs. With reduced motion there is no autoplay, zoom, word
+ * animation or background network: the welcome slide simply stays.
  *
  * Accessibility: inactive slides are `inert` and hidden from assistive tech;
- * only the first slide's heading is the page's <h1>. Autoplay pauses while
- * keyboard focus (or typing) is inside the hero, in a background tab and with the
- * pause button (WCAG 2.2.2). With reduced motion there is no autoplay, zoom or
- * word animation.
+ * only the first slide's heading is the page's <h1>.
  */
 export function HeroSlider({
   slides,
   label,
-  slideLabel,
-  pauseLabel,
-  playLabel,
   children,
 }: {
   slides: HeroSlide[];
   label: string;
-  slideLabel: string;
-  pauseLabel: string;
-  playLabel: string;
   children?: React.ReactNode;
 }) {
   const reduced = useReducedMotion();
   const count = slides.length;
   const [index, setIndex] = useState(0);
   const [previous, setPrevious] = useState<number | null>(null);
-  const [stopped, setStopped] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [network, setNetwork] = useState(false);
   const [failed, setFailed] = useState<Set<number>>(() => new Set());
   const [requested, setRequested] = useState<Set<number>>(
     () => new Set([0, 1]),
   );
-  const dots = useRef<(HTMLButtonElement | null)[]>([]);
   const touchStart = useRef<number | null>(null);
 
   const current = count ? Math.min(index, count - 1) : 0;
-  const playing = count > 1 && !reduced && !stopped && !focused && !hidden;
+  const playing = count > 1 && !reduced && !focused && !hidden;
 
   const go = useCallback(
     (next: number) => {
@@ -87,6 +101,11 @@ export function HeroSlider({
     [count, current],
   );
 
+  // Decided after mount: matchMedia during render would break hydration.
+  useEffect(() => {
+    setNetwork(networkWanted());
+  }, []);
+
   // Request the photo on screen and the next one; later ones wait their turn.
   useEffect(() => {
     setRequested((loaded) => {
@@ -96,7 +115,7 @@ export function HeroSlider({
     });
   }, [current, count]);
 
-  // A timeout per slide (not one interval), so a manual choice always gets
+  // A timeout per slide (not one interval), so a swiped-to slide always gets
   // its full five seconds on screen.
   useEffect(() => {
     if (!playing) return;
@@ -120,27 +139,13 @@ export function HeroSlider({
 
   if (!count) return null;
 
-  const onDotKey = (event: React.KeyboardEvent) => {
-    const keys: Record<string, number> = {
-      ArrowRight: current + 1,
-      ArrowLeft: current - 1,
-      Home: 0,
-      End: count - 1,
-    };
-    if (!(event.key in keys)) return;
-    event.preventDefault();
-    const target = ((keys[event.key] % count) + count) % count;
-    go(target);
-    dots.current[target]?.focus();
-  };
-
   return (
     <section
       className={`hero-stage${playing ? " is-playing" : ""}${reduced ? " is-reduced" : ""}`}
       aria-roledescription="carousel"
       aria-label={label}
-      // Pause for keyboard focus (and typing in the search box), but not when
-      // a dot is clicked with the mouse, or autoplay would stop for good.
+      // Pause for keyboard focus (and typing in the search box), but not for
+      // a mouse click on a button, or autoplay would stop for good.
       onFocus={(event) => {
         if ((event.target as HTMLElement).matches(":focus-visible"))
           setFocused(true);
@@ -173,6 +178,7 @@ export function HeroSlider({
                 // HTTPS URLs, like every other photo on the site.
                 <img
                   src={slide.image}
+                  {...responsiveImage(slide.image, SIZES.full)}
                   alt=""
                   loading={i === 0 ? "eager" : "lazy"}
                   fetchPriority={i === 0 ? "high" : "low"}
@@ -188,6 +194,7 @@ export function HeroSlider({
       <div className="hero-stage-glow hero-stage-glow-a" aria-hidden="true" />
       <div className="hero-stage-glow hero-stage-glow-b" aria-hidden="true" />
       <div className="hero-stage-grid" aria-hidden="true" />
+      {network && !reduced && <HeroNetwork />}
 
       <div className="container hero-stage-inner">
         {/* Every slide shares one grid cell, so the block is always as tall as
@@ -220,7 +227,7 @@ export function HeroSlider({
                 className={`hero-stage-slide${active ? " is-active" : ""}`}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${i + 1} / ${count}`}
+                aria-label={`${i + 1} / ${count}: ${slide.imageAlt}`}
                 aria-hidden={!active}
                 inert={!active}
               >
@@ -260,52 +267,6 @@ export function HeroSlider({
         </div>
         {children}
       </div>
-
-      {count > 1 && (
-        <div className="hero-stage-controls">
-          {!reduced && (
-            <button
-              type="button"
-              className="hero-stage-toggle"
-              aria-label={stopped ? playLabel : pauseLabel}
-              title={stopped ? playLabel : pauseLabel}
-              onClick={() => setStopped((value) => !value)}
-            >
-              {stopped ? <Play size={13} /> : <Pause size={13} />}
-            </button>
-          )}
-          <div className="hero-stage-dots" role="tablist" aria-label={label}>
-            {slides.map((slide, i) => (
-              <button
-                key={i}
-                ref={(element) => {
-                  dots.current[i] = element;
-                }}
-                type="button"
-                role="tab"
-                aria-selected={i === current}
-                aria-label={`${slideLabel} ${i + 1} / ${count}: ${slide.imageAlt}`}
-                tabIndex={i === current ? 0 : -1}
-                className={`hero-stage-dot${i === current ? " is-active" : ""}`}
-                onClick={() => go(i)}
-                onKeyDown={onDotKey}
-              >
-                <span>
-                  {/* Remounted per slide and on resume, so the fill restarts
-                      in step with the autoplay timer. */}
-                  <i
-                    key={
-                      i === current
-                        ? `${current}-${playing ? "run" : "hold"}`
-                        : "idle"
-                    }
-                  />
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
     </section>
   );
 }

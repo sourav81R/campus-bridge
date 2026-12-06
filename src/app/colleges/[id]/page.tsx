@@ -1,17 +1,33 @@
 import { cache } from "react";
 import { notFound } from "next/navigation";
-import { getContent } from "@/lib/content";
+import { contentUnavailable, getPublicContent } from "@/lib/content";
 import { PublicSite } from "@/components/public-site";
 import { CollegeDetail } from "@/components/college-detail";
 import { publicContent } from "@/lib/public-content";
 import { JsonLdScript } from "@/components/json-ld-script";
 import { collegeStructuredData, pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site-url";
-export const dynamic = "force-dynamic";
+// Cached and refreshed every minute; saving in /admin refreshes at once
+// (revalidatePath in api/admin/content). Without SITE_URL the pages read the
+// request host and therefore render per request instead.
+export const revalidate = 60;
+/**
+ * Prerender every known college at build time. Colleges added later render on
+ * their first visit and are cached the same way. If the database is down while
+ * building, nothing is prerendered rather than baking in stand-in content.
+ */
+export async function generateStaticParams() {
+  const { content, fallback } = await getPublicContent();
+  return fallback ? [] : content.colleges.map((college) => ({ id: college.id }));
+}
 const getCollege = cache(async (id: string) => {
-  const { content } = await getContent();
+  const { content, fallback } = await getPublicContent();
   const college = content.colleges.find((c) => c.id === id);
-  if (!college) notFound();
+  if (!college) {
+    // During an outage the college may still exist in the live content.
+    if (fallback) contentUnavailable();
+    notFound();
+  }
   return { content, college };
 });
 export async function generateMetadata({

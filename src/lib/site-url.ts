@@ -1,14 +1,54 @@
 import "server-only";
 import { headers } from "next/headers";
 
-/** Absolute site origin: SITE_URL when set, otherwise the request's host. */
+/** A bare host name or IP, optionally with a port: no scheme, path or spaces. */
+const HOST = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?::\d{1,5})?$/i;
+
+let warned = false;
+
+/** The configured public origin, or undefined when SITE_URL is missing or malformed. */
+export function configuredSiteUrl(value = process.env.SITE_URL) {
+  const configured = value?.trim().replace(/\/+$/, "");
+  return configured && /^https?:\/\/[^\s/?#]+$/.test(configured)
+    ? configured
+    : undefined;
+}
+
+/**
+ * Absolute site origin for canonical links, Open Graph, structured data,
+ * sitemap.xml and robots.txt.
+ *
+ * Production should always set SITE_URL. Without it the origin is taken from
+ * the request, which a client controls, so a forged Host header could make
+ * those links name another domain. The fallback therefore only accepts a
+ * well-formed host name and logs a warning once per server process, instead
+ * of refusing to serve the site.
+ */
 export async function siteUrl() {
-  const configured = process.env.SITE_URL?.trim().replace(/\/+$/, "");
-  if (configured && /^https?:\/\/[^\s/]+$/.test(configured)) return configured;
+  const configured = configuredSiteUrl();
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production" && !warned) {
+    warned = true;
+    console.warn(
+      "SITE_URL is not set (or is not a bare http(s) origin). Canonical links, " +
+        "the sitemap and structured data fall back to the request host. Set " +
+        "SITE_URL=https://your-domain in production.",
+    );
+  }
   const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
+  const candidates = [
+    h.get("x-forwarded-host")?.split(",")[0]?.trim(),
+    h.get("host")?.trim(),
+  ];
+  const host =
+    candidates.find((value): value is string => !!value && HOST.test(value)) ??
+    "localhost:3000";
+  const forwarded = h.get("x-forwarded-proto")?.split(",")[0]?.trim();
   const proto =
-    h.get("x-forwarded-proto") ??
-    (host.startsWith("localhost") ? "http" : "https");
+    forwarded === "http" || forwarded === "https"
+      ? forwarded
+      : /^(localhost|127\.0\.0\.1)(:|$)/.test(host)
+        ? "http"
+        : "https";
   return `${proto}://${host}`;
 }

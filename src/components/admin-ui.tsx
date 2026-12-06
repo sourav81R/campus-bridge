@@ -203,20 +203,24 @@ const fieldMeta: Record<string, Meta> = {
     label: "Study-area chips label",
     hint: "Shown before the Engineering / Pharmacy / Hospitality shortcuts under the search box.",
   },
-  campusesLabel: {
-    label: "Campus preview text",
-    hint: "Shown on the hero photo after the number of colleges.",
+  footerLinks: { label: "Footer · links heading" },
+  enquiryError: {
+    label: "Enquiry form · general error",
+    hint: "Shown when an enquiry cannot be sent (service or network problem).",
   },
+  enquiryTooLarge: { label: "Enquiry form · message too long" },
+  enquiryTooMany: {
+    label: "Enquiry form · too many enquiries",
+    hint: "Shown after five enquiries from one email address within an hour.",
+  },
+  notFoundEyebrow: { label: "Page not found (404) · small heading" },
+  notFoundTitle: { label: "Page not found (404) · heading" },
+  notFoundBody: { label: "Page not found (404) · text" },
+  notFoundButton: { label: "Page not found (404) · button text" },
   sliderLabel: {
     label: "Hero slideshow · name for screen readers",
     hint: "The hero photo rotates through the hero image and each college's cover photo.",
   },
-  slideLabel: {
-    label: "Hero slideshow · dot label",
-    hint: "Read before the slide number, e.g. “Show photograph 2 of 6”.",
-  },
-  pauseLabel: { label: "Hero slideshow · pause button label" },
-  playLabel: { label: "Hero slideshow · play button label" },
   highlights: {
     label: "Highlights",
     hint: "Short ticked points under the About introduction.",
@@ -498,6 +502,20 @@ export function FieldEditor({
   return null;
 }
 
+/**
+ * Fields the public site no longer shows. They stay in the content model so
+ * saved content keeps validating, but are hidden here so editors are not
+ * offered text that appears nowhere. (The hero's trust chips and slideshow
+ * dots/pause button were removed.)
+ */
+const retired = new Set([
+  "hero.campusesLabel",
+  "hero.slideLabel",
+  "hero.pauseLabel",
+  "hero.playLabel",
+  "labels.noteTitle",
+]);
+
 function ObjectFields({
   value,
   onChange,
@@ -510,7 +528,7 @@ function ObjectFields({
   return (
     <div className="studio-fields">
       {Object.entries(value)
-        .filter(([key]) => key !== "image")
+        .filter(([key]) => key !== "image" && !retired.has(`${name}.${key}`))
         .map(([key, child]) => (
           <FieldEditor
             key={key}

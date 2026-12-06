@@ -5,7 +5,8 @@ import {
   HttpError,
 } from "@/lib/auth";
 import { configured, ensureIndexes } from "@/lib/db";
-import { getContent } from "@/lib/content";
+import { revalidatePath } from "next/cache";
+import { getContent, invalidateContentCache } from "@/lib/content";
 import { contentSchema } from "@/lib/schema";
 import { adminCatalogue } from "@/lib/admin-catalogue";
 export const runtime = "nodejs";
@@ -78,6 +79,9 @@ export async function PUT(req: Request) {
         );
       throw e;
     }
+    // Publish immediately: drop the shared content and the cached pages.
+    invalidateContentCache();
+    revalidatePath("/", "layout");
     return Response.json({ revision: revision + 1 });
   } catch (e) {
     return errorResponse(e);

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getContent } from "@/lib/content";
+import { contentUnavailable, getPublicContent } from "@/lib/content";
 import { PublicSite } from "@/components/public-site";
 import { publicContent } from "@/lib/public-content";
 import { JsonLdScript } from "@/components/json-ld-script";
@@ -10,11 +10,18 @@ import {
 } from "@/lib/seo";
 import { siteUrl } from "@/lib/site-url";
 import type { SiteContent } from "@/lib/schema";
-export const dynamic = "force-dynamic";
+// Cached and refreshed every minute; saving in /admin refreshes at once
+// (revalidatePath in api/admin/content). Without SITE_URL the pages read the
+// request host and therefore render per request instead.
+export const revalidate = 60;
 const builtIn = ["about", "colleges", "gallery", "contact"] as const;
 type BuiltIn = (typeof builtIn)[number];
 const isBuiltIn = (page: string): page is BuiltIn =>
   (builtIn as readonly string[]).includes(page);
+/** Prerender the built-in pages at build time; custom pages render on first visit. */
+export function generateStaticParams() {
+  return builtIn.map((page) => ({ page }));
+}
 function builtInCopy(content: SiteContent, page: BuiltIn) {
   const section = {
     about: content.about,
@@ -35,7 +42,7 @@ export async function generateMetadata({
   params: Promise<{ page: string }>;
 }) {
   const { page } = await params;
-  const { content } = await getContent();
+  const { content } = await getPublicContent();
   const custom = content.editor.pages.find(
     (item) => item.slug === page && item.published,
   );
@@ -67,11 +74,15 @@ export default async function Page({
   params: Promise<{ page: string }>;
 }) {
   const { page } = await params;
-  const { content } = await getContent();
+  const { content, fallback } = await getPublicContent();
   const custom = content.editor.pages.find(
     (item) => item.slug === page && item.published,
   );
-  if (!isBuiltIn(page) && !custom) notFound();
+  if (!isBuiltIn(page) && !custom) {
+    // During an outage a custom page may still exist in the live content.
+    if (fallback) contentUnavailable();
+    notFound();
+  }
   const base = await siteUrl();
   const structured =
     page === "colleges"

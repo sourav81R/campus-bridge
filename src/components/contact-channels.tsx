@@ -18,6 +18,7 @@ import {
 } from "@/lib/contact-channels";
 import type { SiteContent } from "@/lib/schema";
 import Link from "next/link";
+import { WhatsAppChat } from "./whatsapp-chat";
 
 const placeholderPlatforms = [
   "Facebook",
@@ -227,7 +228,13 @@ export function ContactDetails({
   );
 }
 
-export function StickyWhatsApp({ channels }: { channels: ContactChannels }) {
+export function StickyWhatsApp({
+  channels,
+  brand,
+}: {
+  channels: ContactChannels;
+  brand: string;
+}) {
   const href = whatsappHref(channels);
   if (!href) {
     if (!channels.showWhatsApp || !channels.showUnconfigured) return null;
@@ -243,15 +250,6 @@ export function StickyWhatsApp({ channels }: { channels: ContactChannels }) {
     );
   }
   return (
-    <a
-      className="sticky-whatsapp"
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={channels.whatsappLabel}
-      title={channels.whatsappLabel}
-    >
-      <WhatsAppIcon />
-    </a>
+    <WhatsAppChat channels={channels} brand={brand} icon={<WhatsAppIcon />} />
   );
 }

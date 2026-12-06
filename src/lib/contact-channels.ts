@@ -42,6 +42,13 @@ export const contactChannelsSchema = z.object({
     .default(""),
   whatsappMessage: z.string().trim().max(500).default(""),
   whatsappLabel: label.min(1).default("Chat on WhatsApp"),
+  /** Chat pop-up title; blank means "Welcome to <brand>". */
+  whatsappTitle: label.default(""),
+  whatsappGreeting: label.min(1).default("Hi, how can I help you?"),
+  whatsappPlaceholder: label.min(1).default("Type your message…"),
+  whatsappSend: label.min(1).default("Send on WhatsApp"),
+  whatsappClose: label.min(1).default("Close chat"),
+  backToTopLabel: label.min(1).default("Back to top"),
   socialLabel: label.min(1).default("Social media"),
   contacts: z
     .array(
@@ -100,6 +107,20 @@ export function getContactEntries(
     ...channels.contacts,
   ];
   return entries.filter((entry) => entry.value);
+}
+
+/**
+ * wa.me link for a message the visitor typed in the chat pop-up (falls back
+ * to the configured prefilled message). Null when WhatsApp is off or unset.
+ */
+export function whatsappLink(channels: ContactChannels, text: string) {
+  if (!channels.showWhatsApp) return null;
+  const digits = whatsappDigits(channels.whatsappNumber.trim());
+  if (!digits) return null;
+  const message = text.trim().slice(0, 1000) || channels.whatsappMessage;
+  return `https://wa.me/${digits}${
+    message ? `?${new URLSearchParams({ text: message })}` : ""
+  }`;
 }
 
 export function whatsappHref(channels: ContactChannels) {

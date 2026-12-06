@@ -88,6 +88,15 @@ export const seedContent: SiteContent = {
     skipContent: "Skip to content",
     previousPhoto: "Previous photograph",
     nextPhoto: "Next photograph",
+    footerLinks: "Useful links",
+    enquiryError: "Unable to send your enquiry. Please try again later.",
+    enquiryTooLarge: "Your enquiry is too large. Please shorten your message.",
+    enquiryTooMany:
+      "Too many enquiries from this email. Please try again in an hour.",
+    notFoundEyebrow: "404",
+    notFoundTitle: "A different path awaits.",
+    notFoundBody: "This page could not be found.",
+    notFoundButton: "Back to home",
   },
   nav: {
     home: "Home",

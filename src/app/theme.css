@@ -366,29 +366,58 @@ summary:focus-visible {
 }
 
 /* ---------- Trust strip ------------------------------------------------- */
+/* A light champagne ribbon between the dark navy hero and the ivory page:
+   clearly its own band, so the hero has a visible edge, while staying in the
+   gold palette. Navy text and navy icon badges keep contrast high. */
 .trust-strip {
+  position: relative;
   background:
-    radial-gradient(600px 160px at 80% 0%, rgb(212 176 106 / 0.14), transparent 70%),
-    var(--navy-gradient);
+    radial-gradient(520px 140px at 12% 0%, rgb(255 255 255 / 0.55), transparent 70%),
+    radial-gradient(520px 140px at 88% 100%, rgb(212 176 106 / 0.22), transparent 70%),
+    linear-gradient(90deg, #f6ead0 0%, #efdcb2 50%, #f6ead0 100%);
   border: 0;
-  color: #e6e9ef;
+  border-top: 1px solid rgb(212 176 106 / 0.7);
+  border-bottom: 1px solid rgb(194 154 82 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  color: var(--navy-800);
 }
 .trust-inner {
-  padding-block: 30px;
+  padding-block: 22px;
 }
 .trust-inner p {
-  color: #aab3c2;
+  color: rgb(14 33 60 / 0.68);
 }
 .trust-inner strong {
-  color: var(--gold-300);
+  color: var(--navy-800);
 }
 .trust-inner > span {
-  color: #e6e9ef;
-  font-weight: 550;
+  color: var(--navy-800);
+  font-weight: 650;
 }
+/* Each icon sits on a small navy disc, echoing the hero above. */
 .trust-inner svg {
-  color: var(--gold-400);
-  stroke-width: 1.5;
+  box-sizing: border-box;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--navy-gradient);
+  color: var(--gold-300);
+  stroke-width: 1.6;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 6px 14px -6px rgb(14 33 60 / 0.55);
+}
+@media (max-width: 760px) {
+  .trust-inner {
+    padding-block: 18px;
+  }
+  .trust-inner svg {
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+  }
 }
 .trust-copy {
   display: none;
@@ -399,6 +428,10 @@ summary:focus-visible {
   }
   .trust-track {
     display: flex;
+    /* Items fade in and out at the edges instead of being cut off; the band's
+       own background stays solid edge to edge. */
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   }
   .trust-track > .trust-inner {
     display: flex;
@@ -1361,12 +1394,12 @@ label {
   text-align: center;
   padding-inline: 4rem;
 }
-.site-footer:has(+ .sticky-whatsapp) .footer-bottom {
+.site-footer:has(~ .back-to-top, ~ .wa-chat, ~ .sticky-whatsapp) .footer-bottom {
   padding-inline: 4rem;
 }
 @media (max-width: 760px) {
   .site-footer .footer-bottom,
-  .site-footer:has(+ .sticky-whatsapp) .footer-bottom {
+  .site-footer:has(~ .back-to-top, ~ .wa-chat, ~ .sticky-whatsapp) .footer-bottom {
     padding-inline: 3.5rem;
   }
 }
@@ -1376,5 +1409,295 @@ label {
 @media (max-width: 760px) {
   .footer-useful {
     grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Floating buttons: WhatsApp chat pop-up and back to top ------- */
+.wa-chat-panel {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 72px);
+  z-index: 45;
+  width: min(340px, calc(100vw - 2rem));
+  overflow: hidden;
+  border: 1px solid rgb(212 176 106 / 0.35);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow:
+    0 30px 60px -18px rgb(7 17 31 / 0.45),
+    0 0 0 1px rgb(7 17 31 / 0.04);
+  transform-origin: bottom right;
+  animation: wa-chat-in 0.22s var(--ease) both;
+}
+.wa-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px 14px 16px;
+  background:
+    radial-gradient(260px 90px at 85% 0%, rgb(212 176 106 / 0.22), transparent 70%),
+    var(--navy-gradient);
+  color: #fff;
+}
+.wa-chat-head strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.wa-chat-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--gold-gradient);
+  color: var(--navy-950);
+}
+.wa-chat-badge svg {
+  width: 18px;
+  height: 18px;
+}
+.wa-chat-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.wa-chat-close:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+.wa-chat-body {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+.wa-chat-bubble {
+  justify-self: start;
+  max-width: 88%;
+  margin: 0;
+  padding: 10px 15px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--gold-200);
+  color: var(--navy-900);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.wa-chat-body textarea {
+  width: 100%;
+  min-height: 86px;
+  margin: 0;
+  padding: 11px 14px;
+  resize: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--ivory);
+  color: var(--ink);
+  font: inherit;
+  /* 16 px stops iOS zooming the page when the field is tapped. */
+  font-size: 1rem;
+  line-height: 1.45;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.wa-chat-body textarea::placeholder {
+  color: #8a909b;
+  font-size: 0.9rem;
+}
+.wa-chat-body textarea:focus {
+  outline: 0;
+  border-color: var(--gold-500);
+  box-shadow: var(--ring);
+}
+.wa-chat-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 16px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 14px;
+  background: var(--gold-gradient);
+  color: var(--navy-950);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 10px 22px -10px rgb(184 141 67 / 0.7);
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.wa-chat-send:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 14px 28px -10px rgb(184 141 67 / 0.8);
+}
+.wa-chat :is(.wa-chat-close, .wa-chat-send):focus-visible {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 2px;
+}
+/* The trigger is a <button> now: reset browser button styles. */
+button.sticky-whatsapp {
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+@keyframes wa-chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+.back-to-top {
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--navy-gradient);
+  color: var(--gold-300);
+  cursor: pointer;
+  box-shadow: 0 12px 28px -8px rgb(7 17 31 / 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.9);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    visibility 0s linear 0.3s,
+    bottom 0.3s var(--ease),
+    background 0.3s,
+    color 0.3s;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    visibility 0s,
+    bottom 0.3s var(--ease),
+    background 0.3s,
+    color 0.3s;
+}
+.back-to-top:hover {
+  background: var(--gold-gradient);
+  color: var(--navy-950);
+  transform: translateY(-3px);
+}
+.back-to-top:focus-visible {
+  outline: 2px solid var(--navy-800);
+  outline-offset: 3px;
+}
+.back-to-top > svg:not(.back-to-top-ring) {
+  position: relative;
+}
+/* Gold ring that fills with scroll progress. */
+.back-to-top-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.back-to-top-ring circle {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.14);
+  stroke-width: 2.5;
+}
+.back-to-top-ring .back-to-top-progress {
+  stroke: var(--gold-400);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.back-to-top:hover .back-to-top-progress {
+  stroke: var(--navy-800);
+}
+/* Stay above the shortlist bar where it reaches the left corner. */
+@media (max-width: 1100px) {
+  body:has(.shortlist-bar) .back-to-top {
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 70px);
+  }
+}
+
+@media (max-width: 600px) {
+  .wa-chat-panel {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 62px);
+    width: min(340px, calc(100vw - 1.5rem));
+  }
+  .back-to-top {
+    width: 46px;
+    height: 46px;
+  }
+  /* Smaller social icons on phones. */
+  .site-socials {
+    gap: 0.35rem;
+  }
+  .site-socials a,
+  .site-social-placeholder {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+  .site-socials svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-chat-panel {
+    animation: none;
+  }
+  .back-to-top,
+  .back-to-top.is-visible,
+  .back-to-top-ring .back-to-top-progress {
+    transition: none;
+  }
+}
+/* Phones keep :hover after a tap, which would leave these buttons stuck in
+   their gold hover colours. Restore the resting look on touch screens
+   (keyboard focus still shows the highlight). */
+@media (hover: none) {
+  .sticky-whatsapp:hover:not(:focus-visible) {
+    background: var(--navy-gradient);
+    color: var(--gold-300);
+    transform: none;
+    box-shadow:
+      0 0 0 6px rgb(212 176 106 / 0.18),
+      0 12px 28px -8px rgb(7 17 31 / 0.5);
+  }
+  .back-to-top.is-visible:hover:not(:focus-visible) {
+    background: var(--navy-gradient);
+    color: var(--gold-300);
+    transform: none;
+  }
+  .back-to-top:hover:not(:focus-visible) .back-to-top-progress {
+    stroke: var(--gold-400);
   }
 }

@@ -29,6 +29,8 @@ npm run dev
 
 Open http://localhost:3000. Without a database the public pages show the bundled starter content (preview mode). Submitting an enquiry or saving in the admin then fails visibly; the site never pretends a write succeeded.
 
+If a configured database becomes unreachable, public pages keep working with the starter content. A college or custom page that exists only in the live content shows the error page (HTTP 500) rather than a 404, and `sitemap.xml` returns an error instead of a stand-in list, so search engines do not drop pages during an outage. The admin studio and enquiry form never use stand-in content.
+
 Keep `package-lock.json` when installing: its overrides keep Firebase's app registry consistent across client packages on Node 22 and pin patched gRPC/UUID dependencies. Review them when upgrading Firebase.
 
 ## Configuration
@@ -43,11 +45,14 @@ Copy `.env.example` to `.env` and fill in the values. **Never commit `.env`** (i
 | `FIREBASE_CLIENT_EMAIL` | For admin | No | Firebase Admin service-account email |
 | `FIREBASE_PRIVATE_KEY` | For admin | No | Service-account private key (escaped `\n` allowed) |
 | `NEXT_PUBLIC_FIREBASE_*` | For admin sign-in | Yes | Firebase Web SDK config (public by design) |
-| `SITE_URL` | **Yes in production** | No | Public origin, e.g. `https://example.com`, used for canonical URLs, Open Graph links, structured data, `sitemap.xml` and `robots.txt`. Defaults to the request host (fine locally, but set it in production so search engines always see one consistent domain). |
+| `SITE_URL` | **Yes in production** | No | Public origin, e.g. `https://example.com`, used for canonical URLs, Open Graph links, structured data, `sitemap.xml` and `robots.txt`. Without it the site falls back to the request host (fine locally). In production it then logs a warning, because a client controls that header; only well-formed host names are accepted. |
 | `GOOGLE_SITE_VERIFICATION` | No | Yes (meta tag) | Google Search Console HTML-tag verification code |
 | `BING_SITE_VERIFICATION` | No | Yes (meta tag) | Bing Webmaster Tools `msvalidate.01` code |
 | `TURNSTILE_SECRET_KEY` | No | No | Cloudflare Turnstile server verification for enquiries |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | No | Yes | Turnstile widget key (set before building) |
+| `RESEND_API_KEY` | No | No | [Resend](https://resend.com) API key for new-enquiry email alerts |
+| `ENQUIRY_NOTIFY_FROM` | With `RESEND_API_KEY` | No | Sender address on a domain verified in Resend, e.g. `CampusBridge <alerts@example.com>` |
+| `ENQUIRY_NOTIFY_TO` | With `RESEND_API_KEY` | No | Staff inbox(es) to alert, comma-separated |
 
 ### MongoDB
 
@@ -79,20 +84,20 @@ Copy `.env.example` to `.env` and fill in the values. **Never commit `.env`** (i
 Changes stay in your session until you choose **Save changes**, which publishes them to every public page. Optimistic revision checks stop two administrators from silently overwriting each other.
 
 - **Home / About us / Gallery / Contact:** headings, text, buttons, links and hero/about images. The Home tab also holds the *discover* (statistics and study areas), *affordability* (checklist and budget-planner labels and cost rows) and *faq* (questions and answers) content, and the CTA.
-  - **Hero slideshow:** the Home hero is a full-width navy stage that rotates every 5 seconds. The first slide is the welcome message (hero eyebrow, title, accent, description and hero image; its heading is the page's only `<h1>`). It is followed by one slide per college with a cover photo, featured colleges first, up to six slides. Each slide's photo is washed in behind the text and slowly zooms. Photo and text crossfade together, the heading's words glide in one by one, and college slides link to their college page. The search box, study-area shortcuts, both buttons and the trust chips stay fixed. Autoplay pauses with the pause button, while keyboard focus or typing is inside the hero, and in background tabs. Visitors who prefer reduced motion get no autoplay or animation. To change the photos, change the hero image or a college's cover (**Make cover**). The slideshow's screen-reader and button labels are editable on the Home tab. The code is in `src/components/hero-slider.tsx`, with styles under *Home hero stage* in `src/app/premium.css`.
+  - **Hero slideshow:** the Home hero is a full-width navy stage that rotates every 5 seconds. The first slide is the welcome message (hero eyebrow, title, accent, description and hero image; its heading is the page's only `<h1>`). It is followed by one slide per college with a cover photo, featured colleges first, up to six slides. Each slide's photo is washed in behind the text and slowly zooms. Photo and text crossfade together, the heading's words glide in one by one, and college slides link to their college page. Behind everything, a canvas of drifting gold dots joined by fine lines reacts to the cursor (`src/components/hero-network.tsx`, loaded only on devices with more than four CPU cores and without reduced motion). The search box, study-area shortcuts and both buttons stay fixed; on phones the two buttons share one row. There are no on-screen slide controls: visitors can swipe on touch screens, and autoplay pauses while keyboard focus or typing is inside the hero and in background tabs. Visitors who prefer reduced motion get no autoplay or animation. To change the photos, change the hero image or a college's cover (**Make cover**). The slideshow's screen-reader name is editable on the Home tab. The code is in `src/components/hero-slider.tsx`, with styles under *Home hero stage* in `src/app/premium.css`.
 - **Pages & layout:** reorder or hide any section (including the new stats, study areas, affordability and FAQ sections), add custom sections (heading, text, image, button), or create standalone pages as drafts or published, optionally in the navigation. Built-in addresses (`about`, `colleges`, `gallery`, `contact`, `compare`, `admin`, `api`, …) are reserved and cannot be used as a custom page's address.
 - **Colleges:** add, edit, feature (the first three featured appear on Home) or remove colleges. Each college has a section editor, detail editor (overview, facts, streams and specialisations, sources) and an album of up to 10 photos (JPEG/PNG/WebP, max 5 MB; resized, stripped of metadata and stored as WebP). **Make cover** sets the card image. **Add available campus photos from starter catalogue** adds only photos that are not already in the album.
-- **Contact & socials:** primary phone and email for the top bar, extra contacts for the footer and Contact page, social profile links, and the WhatsApp button (number with country code, optional prefilled message).
+- **Contact & socials:** primary phone and email for the top bar, extra contacts for the footer and Contact page, social profile links, and the WhatsApp button (number with country code, optional prefilled message). Hovering the WhatsApp button (or tapping it on a phone) opens a chat pop-up where visitors type a message and send it on WhatsApp; its title, greeting, placeholder and button text are editable here, as is the label of the bottom-left “Back to top” button.
 - **Contact:** form labels, plus the optional *budget* question and its answer options.
 - **Site settings:** brand, logo, favicon, search metadata, navigation, footer, interface labels, college-page labels and shortlist/compare labels, and visibility switches for header and footer elements.
-- **Enquiries:** the latest 500 enquiries with status tracking and CSV export (including the budget range). No email/SMS notification is configured, so staff must check the inbox.
+- **Enquiries:** the latest 500 enquiries with status tracking and CSV export (including the budget range). Set the three Resend variables to also email staff about each new enquiry (plain text, sent after the student's submission completes, so a mail failure never affects it). Without them, staff must check this inbox.
 - **Advanced:** full content JSON for backup, restore and bulk edits.
 
 Removing a photo detaches it but keeps the original in GridFS, so other pages that reference it keep working. Storage clean-up is left to the operator.
 
 ## Enquiries, privacy and abuse protection
 
-Public enquiries require explicit consent, are validated on the server, include a honeypot field, and are limited to five per email address per hour. Set both Turnstile variables for stronger bot protection. For a public launch, also deploy behind a host-level request-size limit and IP rate limiter, because the email-based limit cannot stop distributed spam.
+Public enquiries require explicit consent, are validated on the server, include a honeypot field, and are limited to five per email address per hour (simultaneous submissions are counted correctly). Admin image uploads are read with a hard 6 MB cap, even when the request does not declare its size. Set both Turnstile variables for stronger bot protection. For a public launch, also deploy behind a host-level request-size limit and IP rate limiter, because the email-based limit cannot stop distributed spam.
 
 Contact phone and email are blank until the owner enters real details. Add the business identity, support contacts and your privacy/retention wording before accepting real student enquiries.
 
@@ -146,7 +151,8 @@ src/
   lib/              schema.ts (Zod content model), site-extras.ts (new editable copy + defaults),
                     seed.ts (starter content), public-content.ts (data trimmed for the browser),
                     programme-enquiry.ts (safe enquiry prefill), db.ts, auth.ts, admin-catalogue.ts,
-                    seo.ts (page metadata + structured data), json-ld.ts (safe JSON-LD escaping)
+                    seo.ts (page metadata + structured data), json-ld.ts (safe JSON-LD escaping),
+                    notify.ts (optional new-enquiry email)
 scripts/            seed.ts, admin.ts, prepare-college-photos.mjs
 tests/              Unit tests (*.test.ts) and Playwright browser tests (browser/*.spec.ts)
 docs/               Research data, photo manifests and screenshots
@@ -175,6 +181,13 @@ npx playwright test       # in another
 It covers navigation (desktop and mobile), search and filters, the gallery and album lightbox, college pages, programme and budget enquiry prefill, shortlist and compare, the FAQ, the sitemap, honest failure when the enquiry service is unavailable, and anonymous admin denial. Set `PLAYWRIGHT_BASE_URL` to test another address, and `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use a locally installed Chromium (for example `C:/Program Files/Google/Chrome/Application/chrome.exe`) if `npx playwright install` has not been run.
 
 Authentication, live MongoDB writes, uploads and admin edits need real credentials to verify end to end.
+
+## Performance
+
+- **Cached pages.** With `SITE_URL` set, Home, About, Colleges, Gallery, Contact, Compare and every college page are prerendered at build time and refreshed every 60 seconds (incremental static regeneration). **Save changes** in `/admin` refreshes them immediately. Because the pages are static, links prefetch the next page in the background, so clicking through the site is near-instant. Without `SITE_URL` the pages read the request host and render on each request instead (still correct, just slower).
+- **Shared content.** Public pages reuse the site content for up to 30 seconds per server process instead of querying MongoDB on every view. Saving in `/admin` clears it at once. The admin studio and enquiry checks always read the database directly.
+- **Responsive photographs.** Photos stored in GridFS are offered in 320, 640, 960 and 1280 px WebP versions (`/api/images/<id>?w=640`) plus the original, so cards, thumbnails and phones download much smaller files. Only those fixed widths are produced. Helpers are in `src/lib/image-sizes.ts`; pass a matching `sizes` to `Photo` when adding a new photo layout.
+- **Image cache.** `/api/images` keeps recently served photos (up to about 96 MB) in memory and merges simultaneous requests for the same image, so repeat views skip MongoDB. Responses are marked immutable, so browsers and CDNs cache them for a year; stored images never change because every upload gets a new id.
 
 ## Deployment
 

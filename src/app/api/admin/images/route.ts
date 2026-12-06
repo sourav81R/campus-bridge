@@ -7,13 +7,44 @@ import {
 import { bucket } from "@/lib/db";
 import sharp from "sharp";
 export const runtime = "nodejs";
+/** 5 MB image plus room for the multipart envelope. */
+const MAX_BODY = 6 * 1024 * 1024;
+
+/** Read a request body, stopping as soon as it grows past `limit` bytes. */
+async function readCapped(req: Request, limit: number) {
+  if (!req.body) throw new HttpError(400, "Choose an image up to 5 MB.");
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel().catch(() => undefined);
+      throw new HttpError(413, "Maximum upload size is 5 MB.");
+    }
+    chunks.push(value);
+  }
+  return new Blob(chunks as BlobPart[]);
+}
 export async function POST(req: Request) {
   try {
     checkOrigin(req);
     await requireAdmin(req);
-    if (Number(req.headers.get("content-length")) > 6 * 1024 * 1024)
+    if (Number(req.headers.get("content-length")) > MAX_BODY)
       throw new HttpError(413, "Maximum upload size is 5 MB.");
-    const form = await req.formData();
+    // The declared length is only a hint (chunked uploads have none), so the
+    // body is read with a hard cap before it is parsed.
+    const body = await readCapped(req, MAX_BODY);
+    let form: FormData;
+    try {
+      form = await new Response(body, {
+        headers: { "content-type": req.headers.get("content-type") ?? "" },
+      }).formData();
+    } catch {
+      throw new HttpError(400, "Choose an image up to 5 MB.");
+    }
     const file = form.get("file");
     if (!(file instanceof File) || file.size > 5 * 1024 * 1024)
       throw new HttpError(400, "Choose an image up to 5 MB.");

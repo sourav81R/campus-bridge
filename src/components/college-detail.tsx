@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import type { College, SiteContent } from "@/lib/schema";
 import { Photo, Dialog } from "./public-site";
+import { SIZES } from "@/lib/image-sizes";
 import { ShortlistToggle } from "./shortlist";
 
 export function CollegeDetail({
@@ -140,7 +141,12 @@ export function CollegeDetail({
                   setLightbox(true);
                 }}
               >
-                <Photo src={c.images[0]} alt={`${c.name} campus`} eager />
+                <Photo
+                  src={c.images[0]}
+                  alt={`${c.name} campus`}
+                  eager
+                  sizes={SIZES.feature}
+                />
                 <span className="campus-photo-label">
                   <Images size={18} />
                   {total} {t.photoCount}
@@ -480,6 +486,7 @@ export function CollegeDetail({
               alt={`${c.name} campus photograph ${active + 1}`}
               className="lightbox-image"
               eager
+              sizes={SIZES.full}
             />
             <div className="campus-viewer-controls">
               {total > 1 && (
@@ -511,7 +518,7 @@ export function CollegeDetail({
                     aria-label={`${t.thumbnail} ${i + 1}`}
                     aria-pressed={active === i}
                   >
-                    <Photo src={src} alt="" />
+                    <Photo src={src} alt="" sizes={SIZES.thumb} />
                   </button>
                 ))}
               </div>
