@@ -6,12 +6,24 @@ const HOST = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0
 
 let warned = false;
 
-/** The configured public origin, or undefined when SITE_URL is missing or malformed. */
+/** A bare http(s) origin, or undefined. */
+function origin(value: string | undefined) {
+  const trimmed = value?.trim().replace(/\/+$/, "");
+  return trimmed && /^https?:\/\/[^\s/?#]+$/.test(trimmed) ? trimmed : undefined;
+}
+
+/**
+ * The public origin known without a request: SITE_URL, or on Vercel the
+ * project's production domain (VERCEL_PROJECT_PRODUCTION_URL, a system
+ * variable set on every deployment). Knowing it up front is also what lets
+ * the public pages be prerendered and cached instead of rendered per request.
+ */
 export function configuredSiteUrl(value = process.env.SITE_URL) {
-  const configured = value?.trim().replace(/\/+$/, "");
-  return configured && /^https?:\/\/[^\s/?#]+$/.test(configured)
-    ? configured
-    : undefined;
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  return (
+    origin(value) ??
+    (vercel && HOST.test(vercel) ? `https://${vercel}` : undefined)
+  );
 }
 
 /**
